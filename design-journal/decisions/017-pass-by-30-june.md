@@ -6,7 +6,8 @@ topic: schedule
 summary: The exam moves to Saturday 26 June 2027, inside Jason's 30 June deadline; the four extra weeks go to the exam guide's four exercises, and the August second try is dropped.
 tags: [schedule, momentum, study-plan, exam-date, hands-on-practice]
 status: superseded
-related: [decision-016-thirty-minutes-a-day-two-tries, logbook-2026-11-10]
+superseded_by: decision-020-one-hour-a-day-exam-in-march
+related: [decision-016-thirty-minutes-a-day-two-tries, logbook-2026-11-10, decision-020-one-hour-a-day-exam-in-march, decision-021-one-hundred-days-four-phases, logbook-2026-11-26]
 ---
 
 # 017 Pass by 30 June: one exam on 26 June, with the four exercises
@@ -35,4 +36,4 @@ Jason, 10 November 2026, after asking for and getting a guess at his chances: "O
 - About 1 hour of hands-on work per lesson plus about 2.5 hours per exercise.
 - No holiday is marked between February and the exam.
 
-- Replaced on 26 November 2026 by decision 020: one hour a day, exam on 27 March.
+- Replaced on 26 November 2026 by decision 020: one hour a day, exam on 27 March. Decision 020 was itself replaced the same day by decision 021, which is the plan in force (exam on 15 May 2027).

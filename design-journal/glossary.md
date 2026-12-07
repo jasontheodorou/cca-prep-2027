@@ -3,10 +3,10 @@ id: glossary
 type: glossary
 date: 2026-04-19
 topic: knowledge-base
-summary: Plain definitions of words with a special meaning in this project, such as COMPASS, Caught up, infra, EXAM TRAP, Shortbread, the build brief, the gaps list, cca-prep-engine, Show me how and the how-to file.
+summary: Plain definitions of words with a special meaning in this project, such as COMPASS, Caught up, infra, EXAM TRAP, Shortbread, the build brief, the gaps list, cca-prep-engine, Show me how, the how-to file, the 100 days, phases, sprints and rest days.
 tags: [vocabulary, convention]
 status: accepted
-related: [decision-019-step-by-step-help, logbook-2026-11-11, decision-015-shareable-app-separate-project, decision-006-schedule-in-momentum, decision-004-white-geist-pet, decision-009-new-study-plan, decision-010-study-notes, decision-012-missed-and-caught-up, decision-013-infra-bar-shortcut, logbook-2026-10-26, logbook-2026-10-28, exp-2026-10-28-stage3-unsourced-fact]
+related: [decision-021-one-hundred-days-four-phases, logbook-2026-11-26, decision-019-step-by-step-help, logbook-2026-11-11, decision-015-shareable-app-separate-project, decision-006-schedule-in-momentum, decision-004-white-geist-pet, decision-009-new-study-plan, decision-010-study-notes, decision-012-missed-and-caught-up, decision-013-infra-bar-shortcut, logbook-2026-10-26, logbook-2026-10-28, exp-2026-10-28-stage3-unsourced-fact]
 ---
 
 # Glossary — cca-prep-2027
@@ -84,3 +84,35 @@ The folder where Jason builds the course's hands-on exercises, starting with a J
 ## Long session dot
 
 The small dot under a date on the Momentum calendar. It marks a day planned at 2 hours or more; the key calls it "Long session: 2 hours or more".
+
+## The 100 days
+
+The 100 one-hour study days of the current plan, from 1 December 2026 (day 1) to 13 April 2027 (day 100). Only study days are counted: holidays and rest days are skipped. Labels read "Day 12 of 100". See decision-021-one-hundred-days-four-phases.
+
+## Phase
+
+One of the four parts of the 100 days: "See the whole course" (days 1 to 10), "What decides the mark" (11 to 40), "Hard practice" (41 to 50) and the sprints (51 to 100).
+
+## Sprint
+
+Five study days in a row in days 51 to 100: learn one new lesson, practise, answer 20 questions, fix the worst two, review. There are ten.
+
+## Rest day
+
+A planned day off. Each month has three, spread evenly, and they do not count towards the 100 days. They replaced the spare Friday on 26 November 2026. Different from a holiday, which is a block of days off (Christmas, the February week).
+
+## Two-job day
+
+A one-hour day made of two half-hour jobs. The card reads "First half hour: ... Second half hour: ...", and the Show me how button joins the steps for both jobs. In `scripts/build-plan.py`, `two()` makes one.
+
+## The rush
+
+The first two weeks of the plan of 7 December 2026 (decision 022): 7 to 20 December, 14 days with no rest day, reading all 30 lessons fast and building nothing.
+
+## The 72 days
+
+The one-hour study days from 4 January to 1 April 2027 that follow the rush (decision 022). They replace "the 100 days".
+
+## Decide day
+
+31 March 2027. Jason looks at five practice exam scores and chooses to sit the exam on 3 April or study two more months (decision 022).

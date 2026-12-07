@@ -3,10 +3,10 @@ id: training-manual
 type: manual
 date: 2026-04-19
 topic: knowledge-base
-summary: Lessons from this project that apply elsewhere, on CSS animation names, 3D flicker, deploy identity, changing Vercel settings, sharing a personal app safely, uv, pip and the Keychain on a locked-down Mac, rich-text editor pitfalls, API key protection, prompt caching and multi-agent design.
+summary: Lessons from this project that apply elsewhere, on CSS animation names, 3D flicker, deploy identity, changing Vercel settings, sharing a personal app safely, uv, pip and the Keychain on a locked-down Mac, rich-text editor pitfalls, API key protection, prompt caching, multi-agent design and generated schedules.
 tags: [lessons, insights, techniques, patterns]
 status: accepted
-related: [logbook-2026-11-11, decision-015-shareable-app-separate-project, decision-008-study-rewards, decision-013-infra-bar-shortcut, experiment-2026-10-22-shortbread-face-flicker, logbook-2026-10-22, logbook-2026-10-26, logbook-2026-10-28, exp-2026-10-28-stage3-unsourced-fact, exp-2026-10-28-stage2-missing-fusion]
+related: [decision-021-one-hundred-days-four-phases, logbook-2026-11-26, logbook-2026-11-11, decision-015-shareable-app-separate-project, decision-008-study-rewards, decision-013-infra-bar-shortcut, experiment-2026-10-22-shortbread-face-flicker, logbook-2026-10-22, logbook-2026-10-26, logbook-2026-10-28, exp-2026-10-28-stage3-unsourced-fact, exp-2026-10-28-stage2-missing-fusion]
 ---
 
 # Training Manual — cca-prep-2027
@@ -129,3 +129,17 @@ From logbook-2026-10-28 and exp-2026-10-28-stage3-unsourced-fact.
 Subagents only research what they are handed. If a coordinator splits a task into a capped number of subtopics, it can spend slots on side topics and leave out a required one, and no subagent will ever look at it. Fix the split, for example by naming each required item in the coordinator's prompt and raising the cap, before changing any subagent. The sign you got it wrong: every section that exists is good, but one required section is missing entirely.
 
 From exp-2026-10-28-stage2-missing-fusion.
+
+## Generated plans and schedules
+
+### Pattern: Build a schedule from a few constants, and make the script fail when a rule is broken
+
+Keep a dated plan as a script that lays ordered work onto a calendar from a handful of constants: start date, end date, days off, hours a day. Add checks that stop the script when a rule breaks, such as "no empty day before the exam" or "exactly 100 study days". Here the plan's dates and rest rules changed six times in one sitting, and each change was a constant edit and a rerun, with the check catching one empty day before it went live. A hand-edited calendar would have drifted. The sign you got it wrong: a date change means editing day entries by hand, or a gap is found by the person reading the calendar.
+
+From decision-021-one-hundred-days-four-phases.
+
+### Lesson: When a list item can be built from two sources, do not use its text as its identity
+
+Joining two sets of content into one view breaks any code that assumed each item's text or title was unique. Here two half-hour jobs were joined into one day. A day shared a title with one of its own jobs, so its help was joined twice, and two jobs shared a step's wording, so the page had two list items with the same key. Give items an identity that is not their words, such as their place in the list, and look up the parts from a copy made before joining. The sign you got it wrong: content appears twice, or the browser console warns about duplicate keys.
+
+From logbook-2026-11-26.

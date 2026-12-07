@@ -220,7 +220,7 @@ H['Book your exam'] = {
     'about': 'Booking the exam now makes the date real. Most problems on exam day come from the name on the booking not matching your ID.',
     'steps': [
         'Find the booking link in the exam guide or on Anthropic\'s certification page.',
-        'Choose Saturday 15 May 2027.',
+        'Choose Saturday 3 April 2027.',
         'Type your name exactly as it appears on your passport or driving licence.',
         'Finish the booking and wait for the email.',
         'Check the name in the email matches your ID, letter for letter.',
@@ -469,7 +469,7 @@ H['The sample questions'] = {
 }
 
 H['Last study day'] = {
-    'about': 'Two days before the exam. Today is a light review. Nothing new.',
+    'about': 'Only for you if you booked the exam. Two days before it, today is a light review. Nothing new.',
     'steps': [
         'Read your page of nine answer rules. Then say them out loud without looking.',
         'Go through all your flashcards once.',
@@ -488,6 +488,31 @@ H['Exam day'] = {
         'If you are stuck on a question, pick your best guess and move on.',
     ],
     'done': 'You have sat the exam.',
+}
+
+H['Look at your five scores'] = {
+    'about': 'Five scores in a row show more than one score can. Today you set them side by side, so the choice you make next rests on numbers.',
+    'steps': [
+        'Open Notes and start a new note called "Five practice exams".',
+        'Write your five total scores in one row, in the order you sat them.',
+        'Under them, write your average for each of the five sections.',
+        'Circle the two sections with the lowest average.',
+        'Write one line: are the scores going up, staying flat or going down?',
+    ],
+    'done': 'Notes has your five scores, five section averages and your two lowest sections.',
+}
+
+H['Decide: sit the exam, or study two more months'] = {
+    'about': 'You have two choices and both are fine. Sit the exam on Saturday 3 April, or take two more months to tighten up. Decide today and do not change your mind tomorrow.',
+    'steps': [
+        'Look at your last three scores. The first two exams were warm-up.',
+        'If all three are above the pass mark, sit the exam. Go to step 3. If not, go to step 6.',
+        'Find the booking link in the exam guide or on Anthropic\'s certification page.',
+        'Book Saturday 3 April 2027. Type your name exactly as it appears on your passport or driving licence.',
+        'Check the name in the booking email matches your ID, letter for letter. You are finished.',
+        'Do not book. Open Claude Code in this project and say "plan two more months". Give it your two lowest sections.',
+    ],
+    'done': 'You have a booking email, or you have asked for a plan for two more months.',
 }
 
 # Days made of two half-hour jobs: join the help for each job.

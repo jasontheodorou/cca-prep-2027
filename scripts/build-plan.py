@@ -1,28 +1,30 @@
 #!/usr/bin/env python3
-"""Writes src/content/schedule.json: the 100-day plan.
+"""Writes src/content/schedule.json: a two-week rush, then 72 one-hour days.
 
   python3 scripts/build-plan.py
 
-Jason, 26 November 2026: "Structure it so I've got exactly 100 days to pass
-this." Ten days "tearing through the entire course", 30 days on "the highest
-value areas which make up the chunkiest bit of the course's marking
-structure", ten days of "hard technical practice of everything learnt in the
-last 40 days", then 50 days of "learning, practicing, testing in short agile
-sprints". After the 100 days, "approximately 3 further weeks to drill mock
-exams". Then: "this will go to end of april now and thats fine". See
-design-journal/decisions/021.
+Jason, 7 December 2026: "Start from 7 Dec and assume 2 weeks where I go
+through the entire course and just rush through the materials and understand
+them. Then, after that, an hour of work a day to go through it more
+methodically, and the prep goes until end of March. Give me 3 months until
+first exam." See design-journal/decisions/022. The 100-day plan it replaces
+is decision 021.
 
 The calendar rules are:
-  - day 1 is 1 December 2026 and day 100 is 13 April 2027. Only study days
-    are counted. Christmas and the February holiday are off;
-  - every month has three rest days, spread evenly. Jason, 26 November:
-    "instead of spare days can we please have 3 x off/rest days per month.
-    If we need to push this into may that is fine";
-  - one session a day, never more than 60 minutes;
-  - most days hold two half-hour jobs, kept in the day's "parts";
-  - 14 April to 13 May is six practice exams. No day is left empty: Jason,
-    26 November, "whats up with april why so many dead days". 14 May is rest
-    and Saturday 15 May is the exam: "sit exam on 15 may".
+  - 7 to 20 December is the rush: 14 days with no rest day. Day 1 is the exam
+    guide and the booking, days 2 to 13 read all 30 lessons, day 14 is the
+    test of all five sections. Nothing is built;
+  - Christmas (21 December to 3 January) and the February holiday are off;
+  - 4 January to 1 April is 72 study days: every lesson read, built and
+    tested, then the exam guide's exercises, then a week pulling it together.
+    These are one hour, mostly as two half-hour jobs kept in the day's "parts";
+  - 26 to 30 March is one whole practice exam a day, two hours each. Jason,
+    7 December: "take a mock exam once a day for 5 days, look at results, and
+    decide whether to take the exam OR to have another 2 months of study to
+    tighten up". 31 March is the day to decide. The exam is not booked first;
+  - January, February and March each have three rest days, spread evenly;
+  - no day is left empty. If Jason sits it, 2 April is rest and Saturday
+    3 April is the exam. The two further months are not planned here.
 Uses the standard library only.
 """
 
@@ -43,16 +45,16 @@ _spec.loader.exec_module(_old)
 SITE, LESSONS, SECTIONS = _old.SITE, _old.LESSONS, _old.SECTIONS
 
 D = date.fromisoformat
-START = D('2026-12-01')
-EXAM = D('2027-05-15')          # Jason's choice, 26 November 2026
+START = D('2026-12-07')
+EXAM = D('2027-04-03')          # the first Saturday after the end of March
 RESTS_A_MONTH = 3
-DAYS = 100                      # days of study before the practice exams
+RUSH = 14                       # days of the rush, 7 to 20 December, no rest days
+DAYS = 72                       # one-hour study days after Christmas
 DAY = 60                        # minutes in a study day
 HOLIDAYS = [
     (D('2026-12-21'), D('2027-01-03'), 'Christmas'),
     (D('2027-02-08'), D('2027-02-14'), 'Holiday'),
 ]
-CHRISTMAS_OPTIONAL = {D('2026-12-28'), D('2026-12-30'), D('2027-01-02')}
 
 
 def lesson_link(u):
@@ -342,39 +344,42 @@ SHAKY = practice('Your shakiest topic', 'Pick the topic you are least sure of so
 REVIEW = read('Sprint review', 'Write three lines in Notes: what you learnt, what you got wrong and what to look at again. Then go through your flashcards.')
 
 
-# Days 1 to 10: the whole course, fast. Nothing is built.
-def skim(units, name, title=None):
-    a, b = units[0], units[-1]
-    return hour(read(title or f'The whole course: {name}, lessons {a} to {b}',
-                     f'Skim these {len(units)} lessons, about {60 // len(units)} minutes each. Read the headings, the summary and the common-mistakes box. Build nothing. Write one line on each in Notes.',
+# The rush, 7 to 20 December: the whole course, fast. Nothing is built.
+def skim(units, name):
+    which = f'{units[0]} and {units[1]}' if len(units) == 2 else f'{units[0]} to {units[-1]}'
+    return hour(read(f'The whole course: {name}, lessons {which}',
+                     f'Read these {len(units)} lessons fast, about {60 // len(units)} minutes each. Aim to get the idea, not the detail. Build nothing. Write one line on each in Notes.',
                      units, [lesson_link(u) for u in units]))
 
 
 SURVEY = phase('See the whole course', [
-    two(read('The exam guide: how the exam works', 'Read the start of the exam guide: how the exam is marked, the five sections and their share of the marks, and the six situations. Write the five shares in Notes.'),
-        read('Book your exam', 'Book the exam for Saturday 15 May. Check the name on your ID matches the booking exactly.'),
-        'How the exam works, then book it'),
-    skim(['1.1', '1.2', '1.3', '1.4'], 'Agents'),
-    skim(['1.5', '1.6', '1.7'], 'Agents'),
+    hour(read('The exam guide: how the exam works', 'Read the start of the exam guide: how the exam is marked, the five sections and their share of the marks, and the six situations. Write the five shares in Notes. Do not book the exam yet.')),
+    skim(['1.1', '1.2', '1.3'], 'Agents'),
+    skim(['1.4', '1.5'], 'Agents'),
+    skim(['1.6', '1.7'], 'Agents'),
     skim(['3.1', '3.2', '3.3'], 'Claude Code'),
     skim(['3.4', '3.5', '3.6'], 'Claude Code'),
     skim(['4.1', '4.2', '4.3'], 'Prompts and output'),
     skim(['4.4', '4.5', '4.6'], 'Prompts and output'),
-    skim(['2.1', '2.2', '2.3'], 'Tools and MCP'),
-    skim(['2.4', '2.5', '5.1', '5.2'], '', 'The whole course: lessons 2.4, 2.5, 5.1 and 5.2'),
-    skim(['5.3', '5.4', '5.5', '5.6'], 'Context and reliability'),
+    skim(['2.1', '2.2'], 'Tools and MCP'),
+    skim(['2.3', '2.4', '2.5'], 'Tools and MCP'),
+    skim(['5.1', '5.2'], 'Context and reliability'),
+    skim(['5.3', '5.4'], 'Context and reliability'),
+    skim(['5.5', '5.6'], 'Context and reliability'),
+    hour(read('Test all five sections', 'Take the test of all five sections on the study site. Write each section\'s score in Notes. This is your starting line.', links=[DIAGNOSTIC])),
 ])
 
-# Days 11 to 40: the lessons that carry the most marks. The exam guide gives
-# each section a share of the marks: Agents 27%, Claude Code 20%, Prompts 20%,
-# Tools and MCP 18%, Context 15%. The 30 days are split in those shares. The
-# guide gives no marks for single lessons, so the lessons picked in each
-# section are its first ones, which the later ones build on.
+
+def section_test(n):
+    return two(quiz(n), fix(n), f'Questions on {SECTIONS[n]}, then fix what you got wrong')
+
+
+# After Christmas: every lesson read, built and tested, one section at a time.
+# The sections come in order of their share of the marks in the exam guide:
+# Agents 27%, Claude Code 20%, Prompts 20%, Tools and MCP 18%, Context 15%.
+# Each section ends with 20 questions and a fix of the worst two.
 CORE = [
-    *phase('What decides the mark · Where you start', [
-        hour(read('Test all five sections', 'Take the test of all five sections on the study site. Write each section\'s score in Notes. This is your starting line.', links=[DIAGNOSTIC])),
-    ]),
-    *phase('What decides the mark · Agents', [
+    *phase('Step by step · Agents', [
         practice('Add three tools',
                  'Add three tools that read your JSON file: get_customer, lookup_order and process_refund. Run each one by hand and check what comes back.', ['2.1']),
         {**practice('Build 1.1: the agent loop',
@@ -388,81 +393,58 @@ CORE = [
          '_short': 'Test what a helper knows'},
         read('Make your flashcards',
              'Make a set of flashcards, on paper or in an app. Copy 15 facts from the quick reference page for Agents.', links=[quick('1')]),
-        *L['1.4'], *L['1.5'], *L['1.6'],
-        two(quiz('1'), fix('1'), 'Questions on Agents, then fix what you got wrong'),
+        *L['1.4'], *L['1.5'], *L['1.6'], *L['1.7'], RULES,
+        section_test('1'),
     ]),
-    *phase('What decides the mark · Claude Code', [*L['3.1'], *L['3.2'], *L['3.3'], *L['3.4']]),
-    *phase('What decides the mark · Prompts and output', [*L['4.1'], *L['4.2'], *L['4.3'], *L['4.4']]),
-    *phase('What decides the mark · Tools and MCP', [*L['2.1'], *L['2.2'], *L['2.3'], *L['2.4']]),
-    *phase('What decides the mark · Context and reliability', [*L['5.1'], *L['5.2']]),
+    *phase('Step by step · Claude Code', [*L['3.1'], *L['3.2'], *L['3.3'], *L['3.4'], *L['3.5'], *L['3.6'], section_test('3')]),
+    *phase('Step by step · Prompts and output', [*L['4.1'], *L['4.2'], *L['4.3'], *L['4.4'], *L['4.5'], *L['4.6'], section_test('4')]),
+    *phase('Step by step · Tools and MCP', [*L['2.1'], *L['2.2'], *L['2.3'], *L['2.4'], *L['2.5'], section_test('2')]),
+    *phase('Step by step · Context and reliability', [*L['5.1'], *L['5.2'], *L['5.3'], *L['5.4'], *L['5.5'], *L['5.6'], section_test('5')]),
 ]
 
-# Days 41 to 50: the exam guide's exercises, built in empty folders, and the
-# main pieces written again from memory. The exercise steps that need lessons
-# not yet studied wait for the sprints.
-PRACTICE = phase('Hard practice', [
-    *EX[1], memory('1'),
-    *EX[2], memory('3'),
-    *EX[3][:3], memory('4'),
-    *EX[4][:2],
-    memory('2'), MIXED,
+# Then the exam guide's four exercises, each built in an empty folder.
+PRACTICE = phase('Exam guide exercises', [*EX[1], *EX[2], *EX[3], *EX[4]])
+
+
+# A week pulling it together: the six exam situations, the main pieces built
+# again from memory, the guide's sample questions and the common mistakes.
+TOGETHER = phase('Pull it together', [
+    situation(1, ', about a customer support agent'), memory('1'),
+    situation(2), memory('3'),
+    situation(3, ', about several agents doing research together'), memory('4'),
+    situation(4), memory('2'),
+    situation(5), memory('5'),
+    situation(6, ', about pulling facts out of documents'),
+    read('The sample questions', 'Answer the 12 sample questions in the exam guide without looking. Then read the guide\'s list of what is not in the exam.'),
+    two(read('Common mistakes: every section', 'Read the common-mistakes boxes you marked as hard. Skip the ones you know.'),
+        MIXED,
+        'Common mistakes, then questions on every section'),
 ])
 
-
-# Days 51 to 100: ten sprints of five days. Learn one new lesson, practise,
-# test, review, and go again.
-def sprint(k, u, n, extras):
-    jobs = [*L[u], *extras]
-    if len(jobs) != 6:
-        sys.exit(f'Sprint {k} has {len(jobs)} jobs in its first three days, not 6')
-    return phase(f'Sprint {k} of 10 · Lesson {u}', [
-        *jobs,
-        two(quiz(n), fix(n), f'Sprint {k} test: {SECTIONS[n]}'),
-        two(mistakes(n), REVIEW, f'Sprint {k} review: {SECTIONS[n]}'),
-    ])
+# Last: five whole practice exams in five days, then a day to decide.
+MOCK_DAYS = 5
+MOCK_MINUTES = 120
 
 
-SPRINTS = [
-    *sprint(1, '1.7', '1', [situation(1, ', about a customer support agent'), situation(3, ', about several agents doing research together'), SHAKY]),
-    *sprint(2, '3.5', '3', [situation(2), situation(5), SHAKY]),
-    *sprint(3, '3.6', '3', [own('3'), memory('3'), SHAKY]),
-    *sprint(4, '4.5', '4', [EX[3][3], situation(6, ', about pulling facts out of documents'), SHAKY]),
-    *sprint(5, '4.6', '4', [own('4'), memory('4'), SHAKY]),
-    *sprint(6, '2.5', '2', [situation(4), own('2'), memory('2'), SHAKY]),
-    *sprint(7, '5.3', '5', [EX[4][2], EX[4][3], SHAKY]),
-    *sprint(8, '5.4', '5', [RULES, own('5'), SHAKY]),
-    *sprint(9, '5.5', '5', [EX[3][4], memory('1'), SHAKY]),
-    *sprint(10, '5.6', '5', [EX[4][4], memory('5'), EXPLAIN]),
-]
-
-
-# After day 100: practice exams until the exam.
 def mock(number):
-    again = 'Read its common-mistakes box, then build it again in your practice project from an empty file.'
-    return phase(f'Practice exams · Exam {number} of 6', [
-        hour(read(f'Practice exam {number}, questions 1 to 30', 'Questions 1 to 30 of the practice exam. One hour, no notes. Note where you stopped and carry on tomorrow.', links=[MOCK])),
-        hour(read(f'Practice exam {number}, questions 31 to 60', 'Questions 31 to 60 of the practice exam. One hour, no notes.', links=[MOCK])),
-        two(read(f'Mark practice exam {number}', 'Write each section\'s score in Notes. List the three topics you did worst on by number, such as 2.3, 5.1 and 1.6.'),
-            read('Learn from your wrong answers', f'For every question you got wrong in practice exam {number}, write one sentence on why the right answer is right.'),
-            f'Mark practice exam {number}'),
-        two(practice('Your weakest topic', again), practice('Your second-weakest topic', again), f'Your two weakest topics after exam {number}'),
-    ])
+    return {**hour(read(f'Practice exam {number} of {MOCK_DAYS}',
+                        'Sit the whole practice exam in one go: 60 questions, two hours, no notes. Write the score for each section in Notes. Do not study anything else today.', links=[MOCK])),
+            'minutes': MOCK_MINUTES}
 
 
 MOCKS = [
-    *mock(1), *mock(2), *mock(3), *mock(4), *mock(5), *mock(6),
-    *phase('Practice exams · Last days', [
-        two(read('The six exam situations', 'Read all six situations in the exam guide again. For each, say out loud the three questions you would expect.'),
-            read('The sample questions', 'Answer the 12 sample questions in the exam guide without looking. Then read the guide\'s list of what is not in the exam.'),
-            'The exam guide: situations and sample questions'),
-        two(read('Common mistakes: every section', 'Read the common-mistakes boxes you marked as hard. Skip the ones you know.'),
-            MIXED,
-            'Common mistakes, then questions on every section'),
-        hour(read('Last study day', 'Say your nine answer rules out loud. Go through all your flashcards once. Then stop. Nothing new today.')),
+    *phase('Five practice exams', [mock(k) for k in range(1, MOCK_DAYS + 1)]),
+    *phase('Decide', [
+        two(read('Look at your five scores', 'Put your five scores in one row in Notes. Under them, write your average for each of the five sections. Circle the two lowest sections.'),
+            read('Decide: sit the exam, or study two more months', 'If your last three scores are all above the pass mark, book the exam for Saturday 3 April. If not, do not book. Ask Claude to plan two more months on your two lowest sections.'),
+            'Look at your five scores, then decide'),
+    ]),
+    *phase('If you sit the exam · Last days', [
+        hour(read('Last study day', 'Only if you booked the exam. Say your nine answer rules out loud. Go through all your flashcards once. Then stop. Nothing new today.')),
     ]),
 ]
 
-PLAN = SURVEY + CORE + PRACTICE + SPRINTS
+PLAN = CORE + PRACTICE + TOGETHER + MOCKS
 
 
 def off(day, week, title, task, kind='Off', minutes=0):
@@ -495,39 +477,41 @@ def rest_days(year, month):
 
 
 def main():
+    if len(SURVEY) != RUSH:
+        sys.exit(f'The rush has {len(SURVEY)} days, not {RUSH}')
     if len(PLAN) != DAYS:
         sys.exit(f'The plan has {len(PLAN)} days, not {DAYS}')
     last_study = EXAM - timedelta(days=2)
-    queue, out, n, week = PLAN + MOCKS, [], 0, PLAN[0]['week']
+    rush_end = START + timedelta(days=RUSH - 1)
+    queue, out, n, week = SURVEY + PLAN, [], 0, SURVEY[0]['week']
     rests, d = set(), START
-    while (d.year, d.month) <= (EXAM.year, EXAM.month):
-        rests.update(rest_days(d.year, d.month))
+    while (d.year, d.month) <= (last_study.year, last_study.month):
+        rests.update(r for r in rest_days(d.year, d.month) if r > rush_end)
         d = (d.replace(day=1) + timedelta(days=32)).replace(day=1)
     d = START
     while d <= last_study:
         name = holiday(d)
-        if name == 'Christmas' and d in CHRISTMAS_OPTIONAL:
-            out.append(off(d, 'Christmas · Time off', 'Flashcards, if you like', '10 minutes, so you do not forget them. Skip it if the house is busy.', 'Optional', 10))
-        elif name == 'Christmas':
-            out.append(off(d, 'Christmas · Time off', 'Christmas', 'Time off. No studying. The 100 days do not count this one.'))
+        if name == 'Christmas':
+            out.append(off(d, 'Christmas · Time off', 'Christmas', 'Time off. No studying. This day is not counted.'))
         elif name:
-            out.append(off(d, 'Holiday', 'Holiday', 'Time off. No studying. The 100 days do not count this one.'))
+            out.append(off(d, 'Holiday', 'Holiday', 'Time off. No studying. This day is not counted.'))
         elif d in rests:
-            out.append(off(d, week, 'Rest day', 'A day off. No studying. The 100 days do not count this one.'))
+            out.append(off(d, week, 'Rest day', 'A day off. No studying. This day is not counted.'))
         elif n < len(queue):
             s = queue[n]
             n += 1
-            week = f'Day {n} of {DAYS} · {s["week"]}' if n <= DAYS else s['week']
-            out.append({'day': d.isoformat(), 'kind': s['kind'], 'minutes': DAY, 'week': week,
+            week = f'Day {n} of {RUSH} · {s["week"]}' if n <= RUSH else f'Day {n - RUSH} of {DAYS} · {s["week"]}'
+            out.append({'day': d.isoformat(), 'kind': s['kind'], 'minutes': s.get('minutes', DAY), 'week': week,
                         'title': s['title'], 'task': s['task'], 'units': s['units'], 'links': s['links'], 'parts': s['parts']})
         else:
             out.append(off(d, week, 'Spare day', 'Nothing planned. Catch up on a missed day, or rest.'))
         d += timedelta(days=1)
     if n < len(queue):
         sys.exit(f'{len(queue) - n} days do not fit before the exam, starting with "{queue[n]["title"]}"')
-    day100 = [s for s in out if s['week'].startswith(f'Day {DAYS} of')][0]['day']
-    out.append(off(EXAM - timedelta(days=1), 'Practice exams · Last days', 'Rest', 'No studying. Get your ID ready and go to bed early.'))
-    out.append(off(EXAM, 'Exam day', 'Exam day', 'Nothing new today. Have breakfast, read your page of answer rules once, then put it away.', 'Exam'))
+    if out[RUSH - 1]['day'] != rush_end.isoformat() or not out[RUSH - 1]['week'].startswith(f'Day {RUSH} of {RUSH}'):
+        sys.exit('The rush does not end on its last day')
+    out.append(off(EXAM - timedelta(days=1), 'If you sit the exam · Last days', 'Rest', 'No studying. Get your ID ready and go to bed early.'))
+    out.append(off(EXAM, 'Exam day, if you chose to sit it', 'Exam day', 'Nothing new today. Have breakfast, read your page of answer rules once, then put it away.', 'Exam'))
 
     # Help is keyed by a day's title, so one title must always mean the same jobs.
     seen = {}
@@ -536,13 +520,13 @@ def main():
             sys.exit(f'Two different days are both called "{s["title"]}"')
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + '\n')
 
-    hands_on = [s for s in out if s['week'].startswith('Day ') and s['kind'] == 'Practice']
     spare = [s for s in out if s['title'] == 'Spare day']
     if spare:
         sys.exit(f'{len(spare)} empty days before the exam, from {spare[0]["day"]}. Move EXAM earlier.')
     rest = [s for s in out if s['title'] == 'Rest day']
-    print(f'{DAYS} study days, {START} to {day100}: {len(hands_on)} with hands-on work')
-    print(f'{len(MOCKS)} practice-exam days to {last_study}, {len(rest)} rest days. Exam {EXAM}. Wrote {OUT}')
+    first = next(s for s in out if s['week'].startswith(f'Day 1 of {DAYS}'))['day']
+    print(f'{RUSH} rush days, {START} to {rush_end}. {DAYS} study days, {first} to {last_study}, {len(rest)} rest days.')
+    print(f'Exam {EXAM}. Wrote {OUT}')
 
 
 if __name__ == '__main__':

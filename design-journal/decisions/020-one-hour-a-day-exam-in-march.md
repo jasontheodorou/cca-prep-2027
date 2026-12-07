@@ -6,7 +6,8 @@ topic: schedule
 summary: The plan is rebuilt for one hour a day from 1 December 2026, with the exam on Saturday 27 March 2027; most days hold two half-hour jobs and the Momentum calendar runs December to March only.
 tags: [schedule, momentum, study-plan, exam-date, hands-on-practice]
 status: superseded
-related: [decision-016-thirty-minutes-a-day-two-tries, decision-017-pass-by-30-june, decision-019-step-by-step-help, logbook-2026-11-26]
+superseded_by: decision-021-one-hundred-days-four-phases
+related: [decision-016-thirty-minutes-a-day-two-tries, decision-017-pass-by-30-june, decision-019-step-by-step-help, decision-021-one-hundred-days-four-phases, logbook-2026-11-26]
 ---
 
 # 020 One hour a day, exam in March
@@ -50,4 +51,5 @@ Then: "start the calendar on the momentum screen from december 2026 please, and 
 - There is no planned second try.
 - Old plan kept at `artefacts/2026-11-26-schedule-26-june-exam.json`, with its script and help file beside it.
 
-- Replaced later on 26 November 2026 by decision 021: 100 study days in four phases, exam on 24 April.
+- This decision replaced decisions 016 and 017 (30 minutes a day, exam on 26 June).
+- Replaced about an hour after it went live, on 26 November 2026, by decision 021: 100 study days in four phases, exam on 15 May 2027. Jason: "OK I think we have been approaching this all wrong." Still in use from this decision: the one-hour day made of two half-hour jobs, the joined step-by-step help, and a calendar that starts in December.

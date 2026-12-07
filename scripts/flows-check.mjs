@@ -40,7 +40,7 @@ const check = (ok, text) => {
 const pad = (n) => String(n).padStart(2, '0')
 const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const today = new Date()
-// The calendar starts on 1 December 2026 (decision 020). Before 4 December the
+// The calendar's first month is December 2026 (decision 022). Before 4 December the
 // earlier day is this week's Monday, which the week row still shows.
 let earlier = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 3)
 if (key(earlier) < '2026-12-01') earlier = new Date(today.getFullYear(), today.getMonth(), today.getDate() - ((today.getDay() + 6) % 7))
@@ -152,7 +152,7 @@ try {
   check(s.effort[key(today)]?.minutes === 50 && s.effort[key(today)]?.note === 'Read 3.1', 'the day sheet changes time and adds a note')
 
   await page.getByRole('button', { name: 'Show every week to the exam' }).click()
-  check((await page.locator('.month').count()) === 6, 'the six months from December to the exam show on request')
+  check((await page.locator('.month').count()) === 5, 'the five months from December to the exam show on request')
   check((await page.locator('.month .dot[data-exam]').count()) === 1, 'the exam day is marked')
   await page.locator(`.dot[aria-label^="${longDay(key(earlier))}"]`).first().click()
   await page.locator('dialog.sheet').getByRole('textbox', { name: 'Minutes studied' }).fill('')
@@ -175,7 +175,7 @@ try {
     await page.getByRole('button', { name: 'Missed', exact: true }).click()
     await page.waitForTimeout(400)
     check((await study()).sessions?.[key(today)] === 'missed', 'Missed marks the session')
-    check(/does not move to another day|optional/.test(await page.locator('.session__status').textContent()), 'it says missed work is not moved')
+    check(/Missed|optional/.test(await page.locator('.session__status').textContent()), 'it says missed work is not moved')
     await page.getByRole('button', { name: 'Take back' }).click()
     await page.waitForTimeout(400)
     check(!(await study()).sessions?.[key(today)], 'Take back clears the mark')

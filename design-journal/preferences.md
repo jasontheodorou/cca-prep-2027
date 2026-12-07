@@ -5,7 +5,7 @@ date: 2026-10-22
 summary: What Jason likes, rejects and asks for, in Jason's own words, for the schedule, wording, step-by-step help, rewards, layout, the notes editor, hosting and passwords, sharing the app and how course concepts are explained.
 tags: [preferences, taste, wording, schedule, rewards, learning, notes, billing, sharing, hosting]
 status: active
-related: [decision-019-step-by-step-help, logbook-2026-11-11, decision-015-shareable-app-separate-project, logbook-2026-11-02, decision-006-schedule-in-momentum, decision-007-recommendations-removed, decision-008-study-rewards, decision-013-infra-bar-shortcut, logbook-2026-10-26, logbook-2026-10-28]
+related: [decision-021-one-hundred-days-four-phases, logbook-2026-11-26, decision-019-step-by-step-help, logbook-2026-11-11, decision-015-shareable-app-separate-project, logbook-2026-11-02, decision-006-schedule-in-momentum, decision-007-recommendations-removed, decision-008-study-rewards, decision-013-infra-bar-shortcut, logbook-2026-10-26, logbook-2026-10-28]
 ---
 
 # Preferences
@@ -21,6 +21,13 @@ person with a date, and says what it means in practice.
 
 - 21 October 2026, "Well done", after: soft plum wash for planned days (no dark rings), sanctum's pop-out card on hover, plain words at a very low reading age, cards cut to about 17 words, and the session sheet fitting one screen. Means: keep schedule text short and plain, and never make Jason scroll a day's plan.
 - "I don't like the black outline" (21 October 2026). Avoid dark outlines on calendar days.
+- Wants one hour a day, up from 30 minutes: "It needs to be one hour of work a day on this" (26 November 2026). This replaces the 30-minute limit of 9 November.
+- Wants a plan with a fixed count and named phases: "Structure it so I've got exactly 100 days to pass this" (26 November 2026). His order is the whole course first, then "the bits that determine if I pass or fail", then "hard technical practice", then "short agile sprints". Means: lead with breadth, weight time by exam marks, and keep the phase lengths he gave (10, 30, 10, 50).
+- Rejects empty days on the calendar: "whats up with april why so many dead days" (26 November 2026). Means: every day before the exam is a study day, a rest day or a holiday. Do not leave spare or catch-up days.
+- Wants planned rest in place of spare days: "instead of spare days can we please have 3 x off/rest days per month" (26 November 2026). This replaces the spare Friday of 9 November.
+- Cares more about a complete plan than an early date: "this will go to end of april now and thats fine. lets get it DONE", then "If we need to push this into may that is fine" (26 November 2026). Means: when rest and the date conflict, move the date.
+- Changes the plan in quick, short messages, and the latest one wins. On 26 November 2026 the exam date went from 9 May to "wesnesday" to "sit exam on 15 may" within minutes. Means: act on the newest message, and say so plainly if it conflicts with the one before.
+- Prefers to describe what he wants in his own words. Declined a multiple-choice question about how to count the 100 days and wrote out the four phases instead (26 November 2026). Means: for plan changes, ask an open question or make a reasonable choice and state it.
 
 ## Wording
 

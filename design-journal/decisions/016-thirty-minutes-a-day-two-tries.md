@@ -5,8 +5,9 @@ date: 2026-11-09
 topic: schedule
 summary: The plan is rebuilt for 30 minutes a day at most, with every lesson read, built and tested over three days, a first try on 29 May 2027 and a second on 28 August in case it is needed.
 tags: [schedule, momentum, study-plan, exam-date, hands-on-practice]
-status: accepted
-related: [decision-014-exam-moved-to-may, decision-009-new-study-plan, logbook-2026-11-09, decision-017-pass-by-30-june, decision-019-step-by-step-help]
+status: superseded
+superseded_by: decision-021-one-hundred-days-four-phases
+related: [decision-014-exam-moved-to-may, decision-009-new-study-plan, logbook-2026-11-09, decision-017-pass-by-30-june, decision-019-step-by-step-help, decision-020-one-hour-a-day-exam-in-march, decision-021-one-hundred-days-four-phases]
 ---
 
 # 016 Thirty minutes a day, hands-on, with a second try planned
@@ -41,7 +42,8 @@ Claude worked out that several hours of practice per lesson at 30 minutes a day 
 
 ## Consequences
 
-- The dates, the second try and the library days here were changed the next day by decision 017. The daily rules stand.
+- The dates, the second try and the library days here were changed the next day by decision 017.
+- Superseded on 26 November 2026. The 30-minute limit and the spare Friday ended with decision 020 (one hour a day), and decision 021 then replaced the whole plan with 100 one-hour study days. Still in use from this decision: `scripts/build-plan.py` writes the schedule, and each lesson is read, built and tested.
 
 - About 1 hour of hands-on work per lesson, less than the "several hours" Jason asked for. That is what fits before May; the second try is where the rest goes.
 - Without library day 4, the real exam would be his first 2-hour sitting. The two employer study days could be two of the library days.

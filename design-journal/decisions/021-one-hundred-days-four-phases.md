@@ -5,8 +5,8 @@ date: 2026-11-26
 topic: schedule
 summary: The plan is 100 one-hour study days from 1 December 2026 to 13 April 2027 in four phases (see the whole course, what decides the mark, hard practice, ten sprints), with three rest days a month, then six practice exams and the exam on Saturday 15 May 2027.
 tags: [schedule, momentum, study-plan, exam-date, hands-on-practice, sprints]
-status: accepted
-related: [decision-020-one-hour-a-day-exam-in-march, decision-019-step-by-step-help, logbook-2026-11-26]
+status: superseded
+related: [decision-020-one-hour-a-day-exam-in-march, decision-016-thirty-minutes-a-day-two-tries, decision-017-pass-by-30-june, decision-019-step-by-step-help, logbook-2026-11-26, preferences, glossary]
 ---
 
 # 021 One hundred days in four phases
@@ -23,7 +23,10 @@ And on the dates: "this will go to end of april now and thats fine. lets get it 
 
 - 100 days in a row from 1 December with no days off, exam on 31 March. Built first, then dropped when Jason said the plan could run to the end of April.
 - 100 study days with Fridays spare and the holidays off. Rejected: day 100 falls on 17 April and the exam in May.
-- 100 study days with only Christmas and the February holiday off, then practice exams with Fridays spare. Chosen: day 100 is 31 March and the exam is Saturday 24 April.
+- 100 study days with only Christmas and the February holiday off, then practice exams with Fridays spare. Chosen first: day 100 was 31 March and the exam Saturday 24 April.
+- The same, with three rest days a month in place of spare Fridays and the exam on a date Jason named. This is the final form, set out below. It was reached in four further changes on the same day.
+
+This decision replaces decision 020 (one hour a day, exam on 27 March) and, through it, decisions 016 and 017.
 
 ## Decision
 
@@ -35,6 +38,20 @@ And on the dates: "this will go to end of april now and thats fine. lets get it 
 - Days 51 to 100: ten sprints of five days. Each sprint learns one new lesson (1.7, 3.5, 3.6, 4.5, 4.6, 2.5, 5.3, 5.4, 5.5, 5.6), practises, sits 20 questions on its section and fixes the worst two, then reviews. The six exam situations and the last five exercise steps sit inside the sprints.
 - 14 April to 13 May: six practice exams, each as two one-hour sittings, a marking day and a day rebuilding the two weakest topics, then three last days. May has one rest day before the exam, 8 May, plus the rest day on 14 May. No day is spare: Jason asked "whats up with april why so many dead days" when the first version left Fridays free. 14 May is rest. The exam is Saturday 15 May 2027. The date first landed on Sunday 9 May; Jason said "no sit the exam on wesnesday ok", then, once it was set to Wednesday 5 May, "sit exam on 15 may". The practice exams grew from four to six so that no day is left empty before it. It is not booked.
 - Week labels now read "Day 12 of 100 · What decides the mark · Agents".
+
+## Why
+
+- Jason set the shape himself. He wants to see the whole course first, then spend most time where the marks are, then practise, then repeat short loops.
+- A fixed count of 100 gives the plan a visible end. The earlier plans had slipped: one session was logged in the 16 days before this one.
+- The section weights are the only marking facts the exam guide gives, so they set how days 12 to 40 are shared out.
+- Rest days replaced spare days because Jason read empty calendar days as "dead days". A rest day is planned time off, so the calendar has no gaps.
+
+## Checks
+
+- Run in a test copy on port 3026 with an empty study log and the clock set to 2 December, 6 February and 5 April. The cards fit one screen and the calendar showed the right months.
+- `npm run check:flows` (the automated browser checks) and `npm run build` passed after each change, and each new version deployed.
+- `scripts/build-plan.py` stops with an error if any day before the exam is left empty.
+- Not checked: the live pages behind the password, and whether 15 May can be booked.
 
 ## Consequences
 

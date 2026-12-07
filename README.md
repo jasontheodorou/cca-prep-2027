@@ -1,6 +1,6 @@
 # cca-prep-2027
 
-A small, calm site for preparing for the Claude Certified Architect – Foundations exam (planned for Saturday 15 May 2027). It shows one small thing first and reveals more only when asked.
+A small, calm site for preparing for the Claude Certified Architect – Foundations exam (pencilled in for Saturday 3 April 2027, to be confirmed after five practice exams). It shows one small thing first and reveals more only when asked.
 
 Four tabs, and Pet:
 
@@ -15,7 +15,7 @@ Four tabs, and Pet:
 python3 scripts/build-plan.py
 ```
 
-Change the lists in the script, then run it again. The plan is 100 days of study from 1 December 2026 to 13 April 2027, with Christmas, the February holiday and three rest days a month off and not counted: 10 days to skim the whole course, 30 on the lessons that carry the most marks, 10 of hard practice and 50 in ten five-day sprints. Practice exams follow until the exam. No day is longer than one hour and most days hold two half-hour jobs. Run `scripts/build-how-to.py` afterwards. The exam is planned for Saturday 15 May 2027.
+Change the lists in the script, then run it again. The plan is a two-week rush through the whole course, 7 to 20 December 2026, then 72 one-hour study days from 4 January to 1 April 2027, with Christmas, the February holiday and three rest days a month off and not counted: 48 days on every lesson, section by section, 10 on the exam guide's exercises and 7 pulling it together. Most days hold two half-hour jobs. Then come five whole practice exams in five days (26 to 30 March, two hours each) and a day to decide: sit the exam on Saturday 3 April 2027, or study two more months. The exam is not booked before that day. Run `scripts/build-how-to.py` afterwards.
 - **Study**: notes on one side, the open note on the other. Headings, bold, lists, links, pasted screenshots and YouTube videos. Everything saves itself as Markdown in `notes/`, committed to git a minute after the last change, and each note is tagged with the exam task statements it covers.
 - **Progress**: one ring for the whole course and one bar per section. The figures are the share ticked, not a predicted score.
 
