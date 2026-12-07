@@ -268,6 +268,8 @@ function DayDot({
         data-today={k === today || undefined}
         data-exam={isExam(s) || undefined}
         data-planned={work || undefined}
+        // Days before the plan starts are blank, like days off (Jason, 7 December 2026).
+        data-before={(k < FIRST_DAY && !e) || undefined}
         data-long={(work && s!.minutes >= 120) || undefined}
         // A planned day ahead opens its plan; other days ahead have nothing to open.
         disabled={disabled && !ahead}

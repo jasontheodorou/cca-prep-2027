@@ -1206,7 +1206,8 @@ html:not([data-manager]) .clawd--perch {
   transform: scale(0.94);
 }
 
-.dot:disabled {
+.dot:disabled,
+.dot[data-before] {
   background: transparent;
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--faint);
