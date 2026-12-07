@@ -695,8 +695,8 @@
   ],
   "done": "You have a booking email, or you have asked for a plan for two more months."
  },
- "Add three tools, then build the agent loop": {
-  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+ "Two hours on Agents, day 1 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
   "steps": [
    "First half hour: add three tools. A tool is an ordinary function in your own code that Claude is allowed to ask for. Claude never opens your file. It asks, your code runs the function, and your code sends back the answer. Today you write three tools and try them yourself. Claude is not involved yet.",
    "In Terminal, type `cd ~/projects/refund-helper` and press Return.",
@@ -707,31 +707,56 @@
    "Read the four lines it prints. Two should be details. Two should be clear error messages.",
    "Add one more line at the bottom that tries a refund of 20 on order A100. Run it again.",
    "In Notes, write one sentence each on what the three tools do.",
-   "Second half hour: Write the loop: send a message, run the tool Claude asks for, add the result, and repeat. Stop only when stop_reason is end_turn. Then ask for a refund that needs two tools and print stop_reason each time round. Use the link on the day's card."
+   "Second half hour: build 1.1: the agent loop. Write the loop: send a message, run the tool Claude asks for, add the result, and repeat. Stop only when stop_reason is end_turn. Then ask for a refund that needs two tools and print stop_reason each time round. Use the link on the day's card.",
+   "Third half hour: build 1.2 and 1.3: one main agent, two helpers. Make a main agent that starts two helper agents in one reply, using the Task tool. Put everything each helper needs into its prompt. Use the link on the day's card.",
+   "Fourth half hour: test 1.2 and 1.3: what a helper knows. Leave one fact out of a helper's prompt and watch it fail. A helper knows only what you pass it. Put the fact back and run it again. Use the link on the day's card."
   ],
   "done": "Each tool gives the right details for a real customer or order, and a clear error for a wrong one. Clear errors matter: Claude decides what to do next from what a tool sends back.",
   "code": "import json\n\ndata = json.load(open(\"data.json\"))\n\ndef get_customer(email):\n    for c in data[\"customers\"]:\n        if c[\"email\"] == email:\n            return c\n    return {\"error\": f\"No customer with email {email}\"}\n\ndef lookup_order(order_id):\n    for o in data[\"orders\"]:\n        if o[\"id\"] == order_id:\n            return o\n    return {\"error\": f\"No order with ID {order_id}\"}\n\ndef process_refund(order_id, amount):\n    order = lookup_order(order_id)\n    if \"error\" in order:\n        return order\n    if amount > order[\"total\"]:\n        return {\"error\": f\"{amount} is more than the order total of {order['total']}\"}\n    return {\"refunded\": amount, \"order_id\": order_id}\n\n# Try each tool with a right and a wrong input\nprint(get_customer(\"ann@example.com\"))\nprint(get_customer(\"nobody@example.com\"))\nprint(lookup_order(\"A100\"))\nprint(process_refund(\"A100\", 9999))"
  },
- "Test 1.7, then write your nine answer rules": {
-  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+ "Two hours on Agents, day 2 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
   "steps": [
-   "First half hour: Change one file, resume the session and tell it which file changed. Then fork the session and try two different fixes side by side. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "First half hour: make your flashcards. Make a set of flashcards, on paper or in an app. Copy 15 facts from the quick reference page for Agents. Use the link on the day's card.",
+   "Second half hour: lesson 1.4: forcing steps to happen, and handing over to a person. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Third half hour: build 1.4: check who the customer is first. Stop process_refund from running until get_customer has checked who the customer is. Do it in code, not in the prompt. Use the link on the day's card.",
+   "Fourth half hour: test 1.4: the block and the handover note. Ask for a refund without saying who you are, and check it is blocked. Then make the agent write a handover note for a person: customer, cause, amount, what to do next. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Agents, day 3 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: lesson 1.5: hooks. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Second half hour: build 1.5: two hooks. Add a hook that runs after each tool and puts every date into one format. Add a second hook that stops any refund over $500 and passes it to a person. Use the link on the day's card.",
+   "Third half hour: test 1.5: the $500 rule. Ask for a $600 refund and a $40 refund. Check the first is stopped and the second goes through. Feed in three date formats and check one comes out. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Fourth half hour: lesson 1.6: breaking a big job into smaller ones. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Agents, day 4 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: build 1.6: a review in small passes. Make a code review that reads each file of your project in its own pass, then does one more pass across all the files together. Use the link on the day's card.",
+   "Second half hour: test 1.6: small passes against one big pass. Run the same review as one big pass. Compare what each way found, and write down which one missed more. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Third half hour: lesson 1.7: picking up where you left off. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Fourth half hour: build 1.7: a session you can come back to. Start a named Claude Code session on your project and ask it to map the code. Close it. Open it again with --resume and carry on. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Agents, day 5 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: test 1.7: resume and fork. Change one file, resume the session and tell it which file changed. Then fork the session and try two different fixes side by side. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
    "Second half hour: write your nine answer rules. Many exam questions are decided by the same nine rules of judgement. Writing them by hand, in your own words, helps them stick. You will read this page again on your last study day and on exam morning.",
    "Get one sheet of paper and a pen.",
    "Open study-plan.md on your Desktop. Go to section 2, \"The answer patterns\".",
    "Read rule 1. Then look away and write it in your own words, in one line.",
    "Do the same for rules 2 to 9.",
    "Check each line against the plan. Fix any that say something different.",
-   "Keep the page somewhere you will see it."
-  ],
-  "done": "You have one handwritten page with nine lines on it.",
-  "code": "The nine rules, in short:\n1. Fix the cause the evidence points at.\n2. Pick the smallest fix that works first.\n3. If a rule must never break, enforce it in code.\n4. Never route on the model's confidence or the customer's mood.\n5. Structured errors and findings beat vague ones.\n6. Never hide a failure, and never throw everything away for one.\n7. Give each agent only the tools it needs.\n8. Split big jobs into smaller passes.\n9. Clear criteria with examples beat vague instructions."
- },
- "Questions on Agents, then fix what you got wrong": {
-  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
-  "steps": [
-   "First half hour: Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
-   "Second half hour: fix what you got wrong: Agents. You have just answered practice questions on Agents. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
+   "Keep the page somewhere you will see it.",
+   "Third half hour: practice questions: Agents. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Fourth half hour: fix what you got wrong: Agents. You have just answered practice questions on Agents. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
    "Look at your list of wrong answers on Agents.",
    "Pick the two wrong answers that confused you most.",
    "For the first one, write the question in one line in Notes.",
@@ -740,7 +765,8 @@
    "Write one sentence in Notes: why the right answer is right.",
    "Do the same for the second question."
   ],
-  "done": "Notes has two questions, each with one sentence on why the right answer wins.",
+  "done": "You have one handwritten page with nine lines on it. Notes has two questions, each with one sentence on why the right answer wins.",
+  "code": "The nine rules, in short:\n1. Fix the cause the evidence points at.\n2. Pick the smallest fix that works first.\n3. If a rule must never break, enforce it in code.\n4. Never route on the model's confidence or the customer's mood.\n5. Structured errors and findings beat vague ones.\n6. Never hide a failure, and never throw everything away for one.\n7. Give each agent only the tools it needs.\n8. Split big jobs into smaller passes.\n9. Clear criteria with examples beat vague instructions.",
   "links": [
    {
     "label": "Practice questions: Agents",
@@ -748,11 +774,53 @@
    }
   ]
  },
- "Questions on Claude Code, then fix what you got wrong": {
-  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+ "Two hours on Claude Code, day 1 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
   "steps": [
-   "First half hour: Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
-   "Second half hour: fix what you got wrong: Claude Code. Most Claude Code questions are about where a file goes or what a setting is called. Making each one for real is the quickest way to remember it.",
+   "First half hour: lesson 3.1: where CLAUDE.md files go. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Second half hour: build 3.1: three levels of CLAUDE.md. Give your practice project a CLAUDE.md. Add one at user level too. Move one long part into its own file and pull it in with @import. Use the link on the day's card.",
+   "Third half hour: test 3.1: which files load. Run /memory and check which files loaded. Move a project rule to user level, and write why a new teammate would never get it. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Fourth half hour: lesson 3.2: your own commands and skills. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Claude Code, day 2 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: build 3.2: a command and a skill. Make a /review command in .claude/commands/. Make a skill that has context: fork, allowed-tools and argument-hint at the top. Use the link on the day's card.",
+   "Second half hour: test 3.2: what the skill can do. Run both. Check the skill cannot use a tool you left out. Check its long output stays out of your main chat. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Third half hour: lesson 3.3: rules for certain files only. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Fourth half hour: build 3.3: two rules with paths. Add two files in .claude/rules/ with paths at the top. One covers test files wherever they sit. One covers a single folder. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Claude Code, day 3 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: test 3.3: when a rule loads. Open a file that matches a rule, then one that does not. Each time, ask Claude which rules it has loaded. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Second half hour: lesson 3.4: plan first, or just do it. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Third half hour: build 3.4: a change planned first. Ask Claude for a change that touches many files. Use plan mode, agree the plan, then let it do the work. Use the link on the day's card.",
+   "Fourth half hour: test 3.4: a fix done directly. Give Claude a one-line bug with its error message and let it fix it directly. Write one line on when each way is the right one. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Claude Code, day 4 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: lesson 3.5: improving the result over several rounds. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Second half hour: build 3.5: tests first. Pick a small function. Write its tests first, with odd cases such as empty values. Then ask Claude to make them pass. Use the link on the day's card.",
+   "Third half hour: test 3.5: vague words against examples. Ask for a feature in vague words. Ask again with three examples of what goes in and what comes out. Compare the two results. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Fourth half hour: lesson 3.6: Claude Code in automatic checks. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
+ "Two hours on Claude Code, day 5 of 5": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: build 3.6: Claude Code run by a script. Run Claude Code from a script with -p and --output-format json. Add --json-schema so the findings come out in a fixed shape. Use the link on the day's card.",
+   "Second half hour: test 3.6: a review that runs itself. Put your script in a GitHub Action that reviews a pull request, or run it twice by hand. On the second run, check it reports only new problems. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Third half hour: practice questions: Claude Code. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Fourth half hour: fix what you got wrong: Claude Code. Most Claude Code questions are about where a file goes or what a setting is called. Making each one for real is the quickest way to remember it.",
    "Open the practice questions for Claude Code. Answer 10 of them.",
    "For every wrong answer that names a file location or a setting, write it on a new flashcard.",
    "Open your practice project (~/projects/refund-helper).",
@@ -767,10 +835,20 @@
    }
   ]
  },
+ "Two hours on Prompts and output": {
+  "about": "4 jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.",
+  "steps": [
+   "First half hour: lesson 4.1: clear instructions that avoid false alarms. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card.",
+   "Second half hour: build 4.1: a review prompt with clear rules. Write a code review prompt. Say what to report (bugs, security) and what to skip (style). Give one code example for each level of seriousness. Use the link on the day's card.",
+   "Third half hour: test 4.1: count the false alarms. Run your prompt on three files and count the false alarms. Rewrite the vaguest rule and run it again. Then read the lesson's common-mistakes box and answer its practice question. Use the link on the day's card.",
+   "Fourth half hour: lesson 4.2: teaching with examples. Read it, then do its quick quiz. Stop at 30 minutes, even if you are not finished. Use the link on the day's card."
+  ],
+  "done": "You have done every job, or stopped each one at 30 minutes."
+ },
  "Questions on Prompts and output, then fix what you got wrong": {
   "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
   "steps": [
-   "First half hour: Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "First half hour: practice questions: Prompts and output. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
    "Second half hour: fix what you got wrong: Prompts and output. You have just answered practice questions on Prompts and output. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
    "Look at your list of wrong answers on Prompts and output.",
    "Pick the two wrong answers that confused you most.",
@@ -791,7 +869,7 @@
  "Questions on Tools and MCP, then fix what you got wrong": {
   "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
   "steps": [
-   "First half hour: Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "First half hour: practice questions: Tools and MCP. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
    "Second half hour: fix what you got wrong: Tools and MCP. You have just answered practice questions on Tools and MCP. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
    "Look at your list of wrong answers on Tools and MCP.",
    "Pick the two wrong answers that confused you most.",
@@ -812,7 +890,7 @@
  "Questions on Context and reliability, then fix what you got wrong": {
   "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
   "steps": [
-   "First half hour: Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "First half hour: practice questions: Context and reliability. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
    "Second half hour: fix what you got wrong: Context and reliability. You have just answered practice questions on Context and reliability. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
    "Look at your list of wrong answers on Context and reliability.",
    "Pick the two wrong answers that confused you most.",
@@ -827,6 +905,241 @@
    {
     "label": "Practice questions: Context and reliability",
     "href": "https://claudecertificationguide.com/drill?domain=5"
+   }
+  ]
+ },
+ "Second pass: Agents, common mistakes and your own questions": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: common mistakes: Agents. Read every common-mistakes box in this section. Turn anything you had forgotten into a flashcard. Use the link on the day's card.",
+   "Second half hour: write four questions of your own. Writing your own exam questions is the most useful thing you can do on a weeknight. Thinking up wrong answers that sound right makes you say why the right one wins.",
+   "Open the Notes tab and start a new note.",
+   "Pick four topics from this section. The Course tab lists them.",
+   "For each topic, write a short situation in two sentences, about a made-up company.",
+   "Write the question underneath.",
+   "Write the right answer, then three wrong answers that sound right.",
+   "Under each wrong answer, write a few words on why it is wrong.",
+   "Use the template in the box below to keep to the same shape."
+  ],
+  "done": "Notes has four questions, each with one right answer and three wrong ones with reasons.",
+  "code": "Situation: (two sentences about a made-up company)\nQuestion:\nA. (right answer)\nB. (sounds right) Wrong because:\nC. (sounds right) Wrong because:\nD. (sounds right) Wrong because:"
+ },
+ "Second pass: Agents, questions and fixes": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: practice questions: Agents. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Second half hour: fix what you got wrong: Agents. You have just answered practice questions on Agents. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
+   "Look at your list of wrong answers on Agents.",
+   "Pick the two wrong answers that confused you most.",
+   "For the first one, write the question in one line in Notes.",
+   "Read the right answer and its reason on the site.",
+   "Open your practice project (~/projects/refund-helper). Change the agent so the question's situation happens, run it, and watch what it does.",
+   "Write one sentence in Notes: why the right answer is right.",
+   "Do the same for the second question."
+  ],
+  "done": "Notes has two questions, each with one sentence on why the right answer wins.",
+  "links": [
+   {
+    "label": "Practice questions: Agents",
+    "href": "https://claudecertificationguide.com/drill?domain=1"
+   }
+  ]
+ },
+ "Second pass: Claude Code, common mistakes and your own questions": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: common mistakes: Claude Code. Read every common-mistakes box in this section. Turn anything you had forgotten into a flashcard. Use the link on the day's card.",
+   "Second half hour: write four questions of your own. Writing your own exam questions is the most useful thing you can do on a weeknight. Thinking up wrong answers that sound right makes you say why the right one wins.",
+   "Open the Notes tab and start a new note.",
+   "Pick four topics from this section. The Course tab lists them.",
+   "For each topic, write a short situation in two sentences, about a made-up company.",
+   "Write the question underneath.",
+   "Write the right answer, then three wrong answers that sound right.",
+   "Under each wrong answer, write a few words on why it is wrong.",
+   "Use the template in the box below to keep to the same shape."
+  ],
+  "done": "Notes has four questions, each with one right answer and three wrong ones with reasons.",
+  "code": "Situation: (two sentences about a made-up company)\nQuestion:\nA. (right answer)\nB. (sounds right) Wrong because:\nC. (sounds right) Wrong because:\nD. (sounds right) Wrong because:"
+ },
+ "Second pass: Claude Code, questions and fixes": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: practice questions: Claude Code. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Second half hour: fix what you got wrong: Claude Code. Most Claude Code questions are about where a file goes or what a setting is called. Making each one for real is the quickest way to remember it.",
+   "Open the practice questions for Claude Code. Answer 10 of them.",
+   "For every wrong answer that names a file location or a setting, write it on a new flashcard.",
+   "Open your practice project (~/projects/refund-helper).",
+   "Make each file or setting from your new cards for real, in the right place.",
+   "Type `claude` in Terminal inside the folder. Check each one works, for example by typing `/` to see your commands."
+  ],
+  "done": "Every new flashcard has a real file or setting in your practice project to match.",
+  "links": [
+   {
+    "label": "Practice questions: Claude Code",
+    "href": "https://claudecertificationguide.com/drill?domain=3"
+   }
+  ]
+ },
+ "Second pass: Prompts and output, common mistakes and your own questions": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: common mistakes: Prompts and output. Read every common-mistakes box in this section. Turn anything you had forgotten into a flashcard. Use the link on the day's card.",
+   "Second half hour: write four questions of your own. Writing your own exam questions is the most useful thing you can do on a weeknight. Thinking up wrong answers that sound right makes you say why the right one wins.",
+   "Open the Notes tab and start a new note.",
+   "Pick four topics from this section. The Course tab lists them.",
+   "For each topic, write a short situation in two sentences, about a made-up company.",
+   "Write the question underneath.",
+   "Write the right answer, then three wrong answers that sound right.",
+   "Under each wrong answer, write a few words on why it is wrong.",
+   "Use the template in the box below to keep to the same shape."
+  ],
+  "done": "Notes has four questions, each with one right answer and three wrong ones with reasons.",
+  "code": "Situation: (two sentences about a made-up company)\nQuestion:\nA. (right answer)\nB. (sounds right) Wrong because:\nC. (sounds right) Wrong because:\nD. (sounds right) Wrong because:"
+ },
+ "Second pass: Prompts and output, questions and fixes": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: practice questions: Prompts and output. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Second half hour: fix what you got wrong: Prompts and output. You have just answered practice questions on Prompts and output. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
+   "Look at your list of wrong answers on Prompts and output.",
+   "Pick the two wrong answers that confused you most.",
+   "For the first one, write the question in one line in Notes.",
+   "Read the right answer and its reason on the site.",
+   "Change your review prompt or your fact-finding tool to match the question. Run it with each answer's idea and compare what comes back.",
+   "Write one sentence in Notes: why the right answer is right.",
+   "Do the same for the second question."
+  ],
+  "done": "Notes has two questions, each with one sentence on why the right answer wins.",
+  "links": [
+   {
+    "label": "Practice questions: Prompts and output",
+    "href": "https://claudecertificationguide.com/drill?domain=4"
+   }
+  ]
+ },
+ "Second pass: Tools and MCP, common mistakes and your own questions": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: common mistakes: Tools and MCP. Read every common-mistakes box in this section. Turn anything you had forgotten into a flashcard. Use the link on the day's card.",
+   "Second half hour: write four questions of your own. Writing your own exam questions is the most useful thing you can do on a weeknight. Thinking up wrong answers that sound right makes you say why the right one wins.",
+   "Open the Notes tab and start a new note.",
+   "Pick four topics from this section. The Course tab lists them.",
+   "For each topic, write a short situation in two sentences, about a made-up company.",
+   "Write the question underneath.",
+   "Write the right answer, then three wrong answers that sound right.",
+   "Under each wrong answer, write a few words on why it is wrong.",
+   "Use the template in the box below to keep to the same shape."
+  ],
+  "done": "Notes has four questions, each with one right answer and three wrong ones with reasons.",
+  "code": "Situation: (two sentences about a made-up company)\nQuestion:\nA. (right answer)\nB. (sounds right) Wrong because:\nC. (sounds right) Wrong because:\nD. (sounds right) Wrong because:"
+ },
+ "Second pass: Tools and MCP, questions and fixes": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: practice questions: Tools and MCP. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Second half hour: fix what you got wrong: Tools and MCP. You have just answered practice questions on Tools and MCP. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
+   "Look at your list of wrong answers on Tools and MCP.",
+   "Pick the two wrong answers that confused you most.",
+   "For the first one, write the question in one line in Notes.",
+   "Read the right answer and its reason on the site.",
+   "Change one tool, its description or its error message to match the question. Run it and see whether Claude now picks or handles the tool differently.",
+   "Write one sentence in Notes: why the right answer is right.",
+   "Do the same for the second question."
+  ],
+  "done": "Notes has two questions, each with one sentence on why the right answer wins.",
+  "links": [
+   {
+    "label": "Practice questions: Tools and MCP",
+    "href": "https://claudecertificationguide.com/drill?domain=2"
+   }
+  ]
+ },
+ "Second pass: Context and reliability, common mistakes and your own questions": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: common mistakes: Context and reliability. Read every common-mistakes box in this section. Turn anything you had forgotten into a flashcard. Use the link on the day's card.",
+   "Second half hour: write four questions of your own. Writing your own exam questions is the most useful thing you can do on a weeknight. Thinking up wrong answers that sound right makes you say why the right one wins.",
+   "Open the Notes tab and start a new note.",
+   "Pick four topics from this section. The Course tab lists them.",
+   "For each topic, write a short situation in two sentences, about a made-up company.",
+   "Write the question underneath.",
+   "Write the right answer, then three wrong answers that sound right.",
+   "Under each wrong answer, write a few words on why it is wrong.",
+   "Use the template in the box below to keep to the same shape."
+  ],
+  "done": "Notes has four questions, each with one right answer and three wrong ones with reasons.",
+  "code": "Situation: (two sentences about a made-up company)\nQuestion:\nA. (right answer)\nB. (sounds right) Wrong because:\nC. (sounds right) Wrong because:\nD. (sounds right) Wrong because:"
+ },
+ "Second pass: Context and reliability, questions and fixes": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: practice questions: Context and reliability. Answer 20 practice questions. Write down the number of each one you get wrong. Use the link on the day's card.",
+   "Second half hour: fix what you got wrong: Context and reliability. You have just answered practice questions on Context and reliability. Now you take the two that confused you most and make them happen in your practice project, so you can see why the right answer is right.",
+   "Look at your list of wrong answers on Context and reliability.",
+   "Pick the two wrong answers that confused you most.",
+   "For the first one, write the question in one line in Notes.",
+   "Read the right answer and its reason on the site.",
+   "Open your practice project (~/projects/refund-helper). Make the question's situation happen, such as a tool failing or a long chat, and watch what the agent does.",
+   "Write one sentence in Notes: why the right answer is right.",
+   "Do the same for the second question."
+  ],
+  "done": "Notes has two questions, each with one sentence on why the right answer wins.",
+  "links": [
+   {
+    "label": "Practice questions: Context and reliability",
+    "href": "https://claudecertificationguide.com/drill?domain=5"
+   }
+  ]
+ },
+ "Your two weakest topics, day 1 of 2": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: your weakest topic. Today you rebuild your weakest topic from nothing, so it sticks before the exam.",
+   "Open Notes and find the three topics you wrote down when you marked your last practice exam.",
+   "Take the weakest one. Open that lesson on the study site.",
+   "Read its common-mistakes box (Exam Traps).",
+   "Close the lesson. Make an empty file in your practice project.",
+   "Build the thing the lesson is about again, without looking.",
+   "Compare it with the lesson. Write in Notes what you got wrong.",
+   "Second half hour: your second-weakest topic. Today you rebuild your second-weakest topic from nothing, so it sticks before the exam.",
+   "Open Notes and find the three topics you wrote down when you marked your last practice exam.",
+   "Take the second-weakest one. Open that lesson on the study site.",
+   "Read its common-mistakes box (Exam Traps).",
+   "Close the lesson. Make an empty file in your practice project.",
+   "Build the thing the lesson is about again, without looking.",
+   "Compare it with the lesson. Write in Notes what you got wrong."
+  ],
+  "done": "You have rebuilt the topic and noted what you got wrong. You have rebuilt the topic and noted what you got wrong.",
+  "links": [
+   {
+    "label": "Open the study site",
+    "href": "https://claudecertificationguide.com"
+   }
+  ]
+ },
+ "Your two weakest topics, day 2 of 2": {
+  "about": "Two jobs today, half an hour each. Stop each one at 30 minutes.",
+  "steps": [
+   "First half hour: your weakest topic. Today you rebuild your weakest topic from nothing, so it sticks before the exam.",
+   "Open Notes and find the three topics you wrote down when you marked your last practice exam.",
+   "Take the weakest one. Open that lesson on the study site.",
+   "Read its common-mistakes box (Exam Traps).",
+   "Close the lesson. Make an empty file in your practice project.",
+   "Build the thing the lesson is about again, without looking.",
+   "Compare it with the lesson. Write in Notes what you got wrong.",
+   "Second half hour: your second-weakest topic. Today you rebuild your second-weakest topic from nothing, so it sticks before the exam.",
+   "Open Notes and find the three topics you wrote down when you marked your last practice exam.",
+   "Take the second-weakest one. Open that lesson on the study site.",
+   "Read its common-mistakes box (Exam Traps).",
+   "Close the lesson. Make an empty file in your practice project.",
+   "Build the thing the lesson is about again, without looking.",
+   "Compare it with the lesson. Write in Notes what you got wrong."
+  ],
+  "done": "You have rebuilt the topic and noted what you got wrong. You have rebuilt the topic and noted what you got wrong.",
+  "links": [
+   {
+    "label": "Open the study site",
+    "href": "https://claudecertificationguide.com"
    }
   ]
  },
@@ -973,7 +1286,7 @@
    "Read the common-mistakes box (Exam Traps) only where you marked it as hard, or where you are unsure.",
    "Skip any you already know.",
    "Stop at 30 minutes.",
-   "Second half hour: Answer six questions in each of the five sections. Write down each score. Use the link on the day's card."
+   "Second half hour: practice questions: every section. Answer six questions in each of the five sections. Write down each score. Use the link on the day's card."
   ],
   "done": "You have read every common-mistakes box you find hard.",
   "links": [

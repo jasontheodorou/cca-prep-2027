@@ -20,8 +20,8 @@ A calm, minimal study site, built from sanctum, for Jason's Claude Certified Arc
 - Jason uses only the live site, https://cca-prep-2027.vercel.app, behind a password gate (decision 018). Do not start or offer the local server. Run locally only to test a code change before a deploy.
 - Jason asked for a new plan on 7 December 2026 (decision 022). It replaces the 100-day plan.
 - 7 to 20 December is a two-week rush: all 30 lessons read fast, one hour a day, no rest day, nothing built.
-- Christmas (21 December to 3 January) and the February week (8 to 14 February) are off.
-- 4 January to 1 April is 72 study days of one hour, with three rest days a month: 48 days on every lesson section by section, 10 on the exam guide's exercises, 7 pulling it together.
+- 21 December to 3 January is 11 two-hour days on the Agents and Claude Code lessons. Only 24, 25 and 26 December are off. The February week (8 to 14 February) is off.
+- 4 January to 1 April is 72 study days of one hour, with three rest days a month: the rest of the lessons (26 days), the exam guide's exercises at one step a day (20), a second pass over every section (12) and a week pulling it together (7). Day labels count 83 days from 21 December.
 - 26 to 30 March is one whole practice exam a day, two hours each. 31 March is the day to decide: sit the exam on 3 April, or study two more months. The two further months are not planned yet.
 - Most days hold two half-hour jobs. The Momentum calendar shows December to April.
 - `scripts/build-plan.py` writes the schedule; run `scripts/build-how-to.py` after it. Days with no study guide link have a "Show me how, step by step" button (decision 019).

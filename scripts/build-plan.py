@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes src/content/schedule.json: a two-week rush, then 72 one-hour days.
+"""Writes src/content/schedule.json: a two-week rush, then 83 study days.
 
   python3 scripts/build-plan.py
 
@@ -14,10 +14,16 @@ The calendar rules are:
   - 7 to 20 December is the rush: 14 days with no rest day. Day 1 is the exam
     guide and the booking, days 2 to 13 read all 30 lessons, day 14 is the
     test of all five sections. Nothing is built;
-  - Christmas (21 December to 3 January) and the February holiday are off;
-  - 4 January to 1 April is 72 study days: every lesson read, built and
-    tested, then the exam guide's exercises, then a week pulling it together.
-    These are one hour, mostly as two half-hour jobs kept in the day's "parts";
+  - 21 December to 3 January is two hours a day. Jason, 7 December: "Add 2
+    hours of study per day during Xmas please as I will have more time. Omit
+    Xmas Eve, Xmas Day and Boxing Day". Each of the 11 days holds two days'
+    work from the start of the step-by-step lessons: Agents, Claude Code and
+    the first two days of Prompts and output. No rest days fall here;
+  - the February holiday is off;
+  - 4 January to 1 April is 72 study days of one hour: the rest of the
+    lessons, each read, built and tested, then the exam guide's exercises
+    at one step a day, a second pass over every section, and a week pulling
+    it together. Most days hold two half-hour jobs, kept in "parts";
   - 26 to 30 March is one whole practice exam a day, two hours each. Jason,
     7 December: "take a mock exam once a day for 5 days, look at results, and
     decide whether to take the exam OR to have another 2 months of study to
@@ -49,12 +55,14 @@ START = D('2026-12-07')
 EXAM = D('2027-04-03')          # the first Saturday after the end of March
 RESTS_A_MONTH = 3
 RUSH = 14                       # days of the rush, 7 to 20 December, no rest days
-DAYS = 72                       # one-hour study days after Christmas
+DOUBLE = 11                     # two-hour days over Christmas
+DAYS = DOUBLE + 72              # study days after the rush
 DAY = 60                        # minutes in a study day
 HOLIDAYS = [
     (D('2026-12-21'), D('2027-01-03'), 'Christmas'),
     (D('2027-02-08'), D('2027-02-14'), 'Holiday'),
 ]
+CHRISTMAS_OFF = {D('2026-12-24'), D('2026-12-25'), D('2026-12-26')}
 
 
 def lesson_link(u):
@@ -374,7 +382,8 @@ def section_test(n):
     return two(quiz(n), fix(n), f'Questions on {SECTIONS[n]}, then fix what you got wrong')
 
 
-# After Christmas: every lesson read, built and tested, one section at a time.
+# From 21 December: every lesson read, built and tested, one section at a time.
+# Over Christmas each day does two of these days' work (see double() below).
 # The sections come in order of their share of the marks in the exam guide:
 # Agents 27%, Claude Code 20%, Prompts 20%, Tools and MCP 18%, Context 15%.
 # Each section ends with 20 questions and a fix of the worst two.
@@ -402,8 +411,24 @@ CORE = [
     *phase('Step by step · Context and reliability', [*L['5.1'], *L['5.2'], *L['5.3'], *L['5.4'], *L['5.5'], *L['5.6'], section_test('5')]),
 ]
 
-# Then the exam guide's four exercises, each built in an empty folder.
-PRACTICE = phase('Exam guide exercises', [*EX[1], *EX[2], *EX[3], *EX[4]])
+# Then the exam guide's four exercises, each built in an empty folder, one
+# step a day with the whole hour for it.
+PRACTICE = phase('Exam guide exercises', [hour(job) for n in (1, 2, 3, 4) for job in EX[n]])
+
+
+# Then a second pass over every section, in the same order: its common
+# mistakes, four questions of Jason's own, 20 questions and a fix. It ends
+# with two days rebuilding the weakest topics.
+def second_pass(n):
+    return [two(mistakes(n), own(n), f'Second pass: {SECTIONS[n]}, common mistakes and your own questions'),
+            two(quiz(n), fix(n), f'Second pass: {SECTIONS[n]}, questions and fixes')]
+
+
+AGAIN = 'Read its common-mistakes box, then build it again in your practice project from an empty file.'
+SECOND = phase('Second pass', [
+    *[day for n in '13425' for day in second_pass(n)],
+    *[two(practice('Your weakest topic', AGAIN), practice('Your second-weakest topic', AGAIN), f'Your two weakest topics, day {k} of 2') for k in (1, 2)],
+])
 
 
 # A week pulling it together: the six exam situations, the main pieces built
@@ -444,7 +469,42 @@ MOCKS = [
     ]),
 ]
 
-PLAN = CORE + PRACTICE + TOGETHER + MOCKS
+HALVES = ('First', 'Second', 'Third', 'Fourth')
+
+
+def double(a, b, title):
+    """A two-hour Christmas day: two days' work in one."""
+    lines = []
+    for day in (a, b):
+        lines += [t.split(': ', 1)[1] if t.startswith(('First half hour: ', 'Second half hour: ')) else t for t in day['task'].split('\n')]
+    parts = a['parts'] + b['parts']
+    if len(lines) != len(parts) or len(parts) > len(HALVES):
+        sys.exit(f'"{title}" does not split into half-hour jobs')
+    links = []
+    for link in a['links'] + b['links']:
+        if link not in links:
+            links.append(link)
+    return {'kind': 'Practice' if 'Practice' in (a['kind'], b['kind']) else 'Daily', 'title': title, 'minutes': 2 * DAY,
+            'week': a['week'], 'units': list(dict.fromkeys(a['units'] + b['units'])), 'links': links, 'parts': parts,
+            # The card names each job. The full words are kept in "jobs" for the step-by-step help.
+            'task': '\n'.join(f'{HALVES[i]} half hour: {t[0].lower() + t[1:]}.' for i, t in enumerate(parts)),
+            'jobs': lines}
+
+
+def doubles(sessions):
+    """Pairs the first 2 x DOUBLE days of the lessons into two-hour days,
+    named by section: "Two hours on Agents, day 1 of 5"."""
+    pairs = [(sessions[i], sessions[i + 1]) for i in range(0, 2 * DOUBLE, 2)]
+    names = [a['week'].split(' · ')[-1] for a, _ in pairs]
+    seen, out = {}, []
+    for (a, b), name in zip(pairs, names):
+        seen[name] = seen.get(name, 0) + 1
+        total = names.count(name)
+        out.append(double(a, b, f'Two hours on {name}, day {seen[name]} of {total}' if total > 1 else f'Two hours on {name}'))
+    return out + sessions[2 * DOUBLE:]
+
+
+PLAN = doubles(CORE) + PRACTICE + SECOND + TOGETHER + MOCKS
 
 
 def off(day, week, title, task, kind='Off', minutes=0):
@@ -491,9 +551,9 @@ def main():
     d = START
     while d <= last_study:
         name = holiday(d)
-        if name == 'Christmas':
+        if d in CHRISTMAS_OFF:
             out.append(off(d, 'Christmas · Time off', 'Christmas', 'Time off. No studying. This day is not counted.'))
-        elif name:
+        elif name == 'Holiday':
             out.append(off(d, 'Holiday', 'Holiday', 'Time off. No studying. This day is not counted.'))
         elif d in rests:
             out.append(off(d, week, 'Rest day', 'A day off. No studying. This day is not counted.'))
@@ -502,12 +562,16 @@ def main():
             n += 1
             week = f'Day {n} of {RUSH} · {s["week"]}' if n <= RUSH else f'Day {n - RUSH} of {DAYS} · {s["week"]}'
             out.append({'day': d.isoformat(), 'kind': s['kind'], 'minutes': s.get('minutes', DAY), 'week': week,
-                        'title': s['title'], 'task': s['task'], 'units': s['units'], 'links': s['links'], 'parts': s['parts']})
+                        'title': s['title'], 'task': s['task'], 'units': s['units'], 'links': s['links'], 'parts': s['parts'],
+                        **({'jobs': s['jobs']} if 'jobs' in s else {})})
         else:
             out.append(off(d, week, 'Spare day', 'Nothing planned. Catch up on a missed day, or rest.'))
         d += timedelta(days=1)
     if n < len(queue):
         sys.exit(f'{len(queue) - n} days do not fit before the exam, starting with "{queue[n]["title"]}"')
+    january = next(x for x in out if x['day'] == '2027-01-04')
+    if january['minutes'] != DAY or not january['week'].startswith(f'Day {DOUBLE + 1} of {DAYS}'):
+        sys.exit('The two-hour days do not end with Christmas')
     if out[RUSH - 1]['day'] != rush_end.isoformat() or not out[RUSH - 1]['week'].startswith(f'Day {RUSH} of {RUSH}'):
         sys.exit('The rush does not end on its last day')
     out.append(off(EXAM - timedelta(days=1), 'If you sit the exam · Last days', 'Rest', 'No studying. Get your ID ready and go to bed early.'))
@@ -525,7 +589,7 @@ def main():
         sys.exit(f'{len(spare)} empty days before the exam, from {spare[0]["day"]}. Move EXAM earlier.')
     rest = [s for s in out if s['title'] == 'Rest day']
     first = next(s for s in out if s['week'].startswith(f'Day 1 of {DAYS}'))['day']
-    print(f'{RUSH} rush days, {START} to {rush_end}. {DAYS} study days, {first} to {last_study}, {len(rest)} rest days.')
+    print(f'{RUSH} rush days, {START} to {rush_end}. {DAYS} study days, {first} to {last_study}, {DOUBLE} of them two hours, {len(rest)} rest days.')
     print(f'Exam {EXAM}. Wrote {OUT}')
 
 

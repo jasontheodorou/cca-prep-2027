@@ -4,10 +4,11 @@ import SESSIONS from '../content/schedule.json'
  * site never changes it.
  *
  * The plan is a two-week rush through the whole course, 7 to 20 December
- * 2026, then 72 one-hour study days from 4 January to 1 April 2027, not
- * counting Christmas, the February holiday and three rest days a month
- * (decision 022). The 72 days study every lesson section by section, then the
- * exam guide's exercises, then a week pulling it together. 26 to 30 March is
+ * 2026, then 83 study days to 1 April 2027 (decision 022). The first 11 are
+ * two-hour days over Christmas, with 24 to 26 December off. The other 72 are
+ * one hour, from 4 January, not counting the February holiday and three rest
+ * days a month. They study every lesson section by section, then the exam
+ * guide's exercises, a second pass and a week pulling it together. 26 to 30 March is
  * one whole two-hour practice exam a day, and 31 March is the day to decide:
  * sit the exam on Saturday 3 April 2027, or study two more months. Most
  * other days hold two half-hour jobs. */
@@ -18,7 +19,7 @@ export type Session = {
    * Days before 9 November 2026 also use "Long block". */
   kind: string
   minutes: number
-  /** "Day 12 of 72 · Step by step · Agents" */
+  /** "Day 12 of 83 · Step by step · Agents" */
   week: string
   /** The day's job in a line: "Lesson 1.1 Agentic Loops". */
   title: string
@@ -30,6 +31,8 @@ export type Session = {
   links: { label: string; href: string }[]
   /** The titles of the day's half-hour jobs, when the plan names them. */
   parts?: string[]
+  /** On a two-hour day: the full words for each job. The card shows only their names. */
+  jobs?: string[]
   /** On a sandbox day: that step, as the plan's sandbox table describes it. */
   build?: string
 }

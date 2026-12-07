@@ -515,27 +515,29 @@ H['Decide: sit the exam, or study two more months'] = {
     'done': 'You have a booking email, or you have asked for a plan for two more months.',
 }
 
-# Days made of two half-hour jobs: join the help for each job.
+# Days made of two or more half-hour jobs: join the help for each job.
 sched = json.loads((OUT.parent / 'schedule.json').read_text())
-HALVES = ('First half hour', 'Second half hour')
+HALVES = ('First half hour', 'Second half hour', 'Third half hour', 'Fourth half hour')
 JOBS = dict(H)  # help for single jobs only, so a joined day is never joined again
 for day in sched:
     parts = day.get('parts', [])
-    if len(parts) != 2 or day['title'] in H or not any(t in JOBS for t in parts):
+    # A two-hour day always gets help: its card only names the jobs.
+    if len(parts) < 2 or day['title'] in H or not ('jobs' in day or any(t in JOBS for t in parts)):
         continue
-    tasks = [line.split(': ', 1)[1] for line in day['task'].split('\n')]
+    tasks = day.get('jobs') or [line.split(': ', 1)[1] for line in day['task'].split('\n')]
     steps, done, links, code = [], [], [], None
     for half, title, task in zip(HALVES, parts, tasks):
         h = JOBS.get(title)
         if not h:
-            steps.append(f'{half}: {task} Use the link on the day\'s card.')
+            steps.append(f'{half}: {title[0].lower() + title[1:]}. {task} Use the link on the day\'s card.')
             continue
         steps.append(f'{half}: {title[0].lower() + title[1:]}. {h["about"]}')
         steps += h['steps']
         done.append(h['done'])
         links += [x for x in h.get('links', []) if x not in links]
         code = code or h.get('code')
-    entry = {'about': 'Two jobs today, half an hour each. Stop each one at 30 minutes.', 'steps': steps, 'done': ' '.join(done)}
+    about = 'Two jobs today, half an hour each. Stop each one at 30 minutes.' if len(parts) == 2 else f'{len(parts)} jobs today, half an hour each. Stop each one at 30 minutes, and take a break half way.'
+    entry = {'about': about, 'steps': steps, 'done': ' '.join(done) or 'You have done every job, or stopped each one at 30 minutes.'}
     if code:
         entry['code'] = code
     if links:

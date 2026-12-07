@@ -3,7 +3,7 @@ id: decision-022-rush-then-72-days-decide-after-five-mocks
 type: decision
 date: 2026-12-07
 topic: schedule
-summary: The plan is a two-week rush through the whole course (7 to 20 December 2026), then 72 one-hour study days from 4 January to 1 April 2027, ending in five whole practice exams in five days and a day to decide whether to sit the exam on Saturday 3 April or study two more months.
+summary: The plan is a two-week rush through the whole course (7 to 20 December 2026), 11 two-hour days over Christmas with 24 to 26 December off, then 72 one-hour study days from 4 January to 1 April 2027, ending in five whole practice exams in five days and a day to decide whether to sit the exam on Saturday 3 April or study two more months.
 tags: [schedule, momentum, study-plan, exam-date, practice-exams, rest-days]
 status: accepted
 related: [decision-021-one-hundred-days-four-phases, decision-019-step-by-step-help, logbook-2026-12-07, preferences, glossary]
@@ -38,6 +38,17 @@ This decision replaces decision 021.
 - Day 71, 31 March, "Decide": put the five scores side by side, then sit the exam or study two more months.
 - If Jason sits it: 1 April is the last study day, 2 April is rest and the exam is Saturday 3 April 2027. The exam is not booked before 31 March. Day 1 no longer includes booking.
 - The ten sprints are gone. Their lessons are now studied in their sections.
+
+## Change later the same day: two hours a day over Christmas
+
+Jason: "Add 2 hours of study per day during Xmas please as I will have more time. Omit Xmas Eve, Xmas Day and Boxing Day".
+
+- 21 to 23 December and 27 December to 3 January are now 11 study days of two hours. Only 24, 25 and 26 December are off.
+- Each two-hour day does two days of the step-by-step lessons: Agents (5 days), Claude Code (5 days) and the first two days of Prompts and output (1 day). Its card names the four half-hour jobs, and "Show me how, step by step" holds the full words.
+- Option rejected: new revision work at Christmas with the January plan untouched. Bringing the lessons forward uses the time when Jason has most of it, straight after the rush.
+- The 22 days this frees after Christmas go to slower exercises (one step a day for the whole hour, 20 days in place of 10) and a new "Second pass" of 12 days: each section's common mistakes, four questions of his own, 20 questions and a fix, then two days on his weakest topics. This fill is Claude's choice. Jason asked only for the Christmas hours.
+- Labels now count 83 days: "Day 12 of 83 · Step by step · Prompts and output". 4 January is day 12.
+- No rest day falls in the Christmas block. January, February and March keep three each.
 
 ## Why
 
