@@ -502,17 +502,18 @@ H['Look at your five scores'] = {
     'done': 'Notes has your five scores, five section averages and your two lowest sections.',
 }
 
-H['Decide: sit the exam, or study two more months'] = {
-    'about': 'You have two choices and both are fine. Sit the exam on Saturday 3 April, or take two more months to tighten up. Decide today and do not change your mind tomorrow.',
+H['Decide: pick one of your three options'] = {
+    'about': 'You have three options and all are fine. Take the exam, take two more months on your weak areas, or take six more months of deep practice. Decide today and do not change your mind tomorrow.',
     'steps': [
         'Look at your last three scores. The first two exams were warm-up.',
-        'If all three are above the pass mark, sit the exam. Go to step 3. If not, go to step 6.',
+        'If all three are above the pass mark, take the exam. Go to step 3. If not, go to step 6.',
         'Find the booking link in the exam guide or on Anthropic\'s certification page.',
-        'Book Saturday 3 April 2027. Type your name exactly as it appears on your passport or driving licence.',
-        'Check the name in the booking email matches your ID, letter for letter. You are finished.',
-        'Do not book. Open Claude Code in this project and say "plan two more months". Give it your two lowest sections.',
+        'Book the first date you can get. Type your name exactly as it appears on your passport or driving licence.',
+        'Check the name in the booking email matches your ID, letter for letter. Then tell Claude the date, so the calendar can show it.',
+        'Do not book. If one or two sections pull your score down, choose two more months on weak areas. If every section is low, choose six more months of deep practice.',
+        'Open Claude Code in this project and say which you chose. Give it your two lowest sections.',
     ],
-    'done': 'You have a booking email, or you have asked for a plan for two more months.',
+    'done': 'You have a booking email, or you have asked for a plan for two or six more months.',
 }
 
 # Days made of two or more half-hour jobs: join the help for each job.

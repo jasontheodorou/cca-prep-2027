@@ -1,6 +1,6 @@
 # cca-prep-2027
 
-A small, calm site for preparing for the Claude Certified Architect – Foundations exam (pencilled in for Saturday 3 April 2027, to be confirmed after five practice exams). It shows one small thing first and reveals more only when asked.
+A small, calm site for preparing for the Claude Certified Architect – Foundations exam (not booked: the plan ends on 31 March 2027 with a day to decide). It shows one small thing first and reveals more only when asked.
 
 Four tabs, and Pet:
 
@@ -15,7 +15,7 @@ Four tabs, and Pet:
 python3 scripts/build-plan.py
 ```
 
-Change the lists in the script, then run it again. The plan is a two-week rush through the whole course, 7 to 20 December 2026, then 83 study days to 1 April 2027. The first 11 are two-hour days over Christmas (21 December to 3 January, with 24 to 26 December off), which cover the Agents and Claude Code lessons. The other 72 are one hour, from 4 January, with the February holiday and three rest days a month off: the rest of the lessons, 20 days on the exam guide's exercises, 12 on a second pass and 7 pulling it together. Most days hold two half-hour jobs. Then come five whole practice exams in five days (26 to 30 March, two hours each) and a day to decide: sit the exam on Saturday 3 April 2027, or study two more months. The exam is not booked before that day. Run `scripts/build-how-to.py` afterwards.
+Change the lists in the script, then run it again. The plan is a two-week rush through the whole course, 7 to 20 December 2026, then 82 study days to 31 March 2027. The first 11 are two-hour days over Christmas (21 December to 3 January, with 24 to 26 December off), which cover the Agents and Claude Code lessons. The other 72 are one hour, from 4 January, with the February holiday and three rest days a month off: the rest of the lessons, 20 days on the exam guide's exercises, 12 on a second pass and 7 pulling it together. Most days hold two half-hour jobs. Then come five whole practice exams in five days (26 to 30 March, two hours each) and a day to decide on 31 March: sit the exam, or study two more months. The calendar ends there and has no exam day. Run `scripts/build-how-to.py` afterwards.
 - **Study**: notes on one side, the open note on the other. Headings, bold, lists, links, pasted screenshots and YouTube videos. Everything saves itself as Markdown in `notes/`, committed to git a minute after the last change, and each note is tagged with the exam task statements it covers.
 - **Progress**: one ring for the whole course and one bar per section. The figures are the share ticked, not a predicted score.
 

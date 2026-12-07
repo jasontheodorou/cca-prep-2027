@@ -27,10 +27,14 @@ The calendar rules are:
   - 26 to 30 March is one whole practice exam a day, two hours each. Jason,
     7 December: "take a mock exam once a day for 5 days, look at results, and
     decide whether to take the exam OR to have another 2 months of study to
-    tighten up". 31 March is the day to decide. The exam is not booked first;
+    tighten up". 31 March is the day to decide. The exam is not booked first.
+    Later that day he named three options: "take exam, another 2 months for
+    weak areas, 6 months for further deep practice";
   - January, February and March each have three rest days, spread evenly;
-  - no day is left empty. If Jason sits it, 2 April is rest and Saturday
-    3 April is the exam. The two further months are not planned here.
+  - no day is left empty, and the calendar ends on 31 March. Jason,
+    7 December: "set it up so the whole calendar ends on march 31 please".
+    There is no exam day in it: he books one, or plans two more months,
+    after the day to decide.
 Uses the standard library only.
 """
 
@@ -52,11 +56,11 @@ SITE, LESSONS, SECTIONS = _old.SITE, _old.LESSONS, _old.SECTIONS
 
 D = date.fromisoformat
 START = D('2026-12-07')
-EXAM = D('2027-04-03')          # the first Saturday after the end of March
+END = D('2027-03-31')           # the last day of the calendar: the day to decide
 RESTS_A_MONTH = 3
 RUSH = 14                       # days of the rush, 7 to 20 December, no rest days
 DOUBLE = 11                     # two-hour days over Christmas
-DAYS = DOUBLE + 72              # study days after the rush
+DAYS = DOUBLE + 71              # study days after the rush
 DAY = 60                        # minutes in a study day
 HOLIDAYS = [
     (D('2026-12-21'), D('2027-01-03'), 'Christmas'),
@@ -461,11 +465,8 @@ MOCKS = [
     *phase('Five practice exams', [mock(k) for k in range(1, MOCK_DAYS + 1)]),
     *phase('Decide', [
         two(read('Look at your five scores', 'Put your five scores in one row in Notes. Under them, write your average for each of the five sections. Circle the two lowest sections.'),
-            read('Decide: sit the exam, or study two more months', 'If your last three scores are all above the pass mark, book the exam for Saturday 3 April. If not, do not book. Ask Claude to plan two more months on your two lowest sections.'),
+            read('Decide: pick one of your three options', 'Pick one. Take the exam: book the first date you can get. Or two more months on your weak areas. Or six more months of deep practice. For the last two, ask Claude to plan them.'),
             'Look at your five scores, then decide'),
-    ]),
-    *phase('If you sit the exam · Last days', [
-        hour(read('Last study day', 'Only if you booked the exam. Say your nine answer rules out loud. Go through all your flashcards once. Then stop. Nothing new today.')),
     ]),
 ]
 
@@ -541,7 +542,7 @@ def main():
         sys.exit(f'The rush has {len(SURVEY)} days, not {RUSH}')
     if len(PLAN) != DAYS:
         sys.exit(f'The plan has {len(PLAN)} days, not {DAYS}')
-    last_study = EXAM - timedelta(days=2)
+    last_study = END
     rush_end = START + timedelta(days=RUSH - 1)
     queue, out, n, week = SURVEY + PLAN, [], 0, SURVEY[0]['week']
     rests, d = set(), START
@@ -568,14 +569,12 @@ def main():
             out.append(off(d, week, 'Spare day', 'Nothing planned. Catch up on a missed day, or rest.'))
         d += timedelta(days=1)
     if n < len(queue):
-        sys.exit(f'{len(queue) - n} days do not fit before the exam, starting with "{queue[n]["title"]}"')
+        sys.exit(f'{len(queue) - n} days do not fit before {END}, starting with "{queue[n]["title"]}"')
     january = next(x for x in out if x['day'] == '2027-01-04')
     if january['minutes'] != DAY or not january['week'].startswith(f'Day {DOUBLE + 1} of {DAYS}'):
         sys.exit('The two-hour days do not end with Christmas')
     if out[RUSH - 1]['day'] != rush_end.isoformat() or not out[RUSH - 1]['week'].startswith(f'Day {RUSH} of {RUSH}'):
         sys.exit('The rush does not end on its last day')
-    out.append(off(EXAM - timedelta(days=1), 'If you sit the exam · Last days', 'Rest', 'No studying. Get your ID ready and go to bed early.'))
-    out.append(off(EXAM, 'Exam day, if you chose to sit it', 'Exam day', 'Nothing new today. Have breakfast, read your page of answer rules once, then put it away.', 'Exam'))
 
     # Help is keyed by a day's title, so one title must always mean the same jobs.
     seen = {}
@@ -586,11 +585,11 @@ def main():
 
     spare = [s for s in out if s['title'] == 'Spare day']
     if spare:
-        sys.exit(f'{len(spare)} empty days before the exam, from {spare[0]["day"]}. Move EXAM earlier.')
+        sys.exit(f'{len(spare)} empty days before {END}, from {spare[0]["day"]}.')
     rest = [s for s in out if s['title'] == 'Rest day']
     first = next(s for s in out if s['week'].startswith(f'Day 1 of {DAYS}'))['day']
     print(f'{RUSH} rush days, {START} to {rush_end}. {DAYS} study days, {first} to {last_study}, {DOUBLE} of them two hours, {len(rest)} rest days.')
-    print(f'Exam {EXAM}. Wrote {OUT}')
+    print(f'The calendar ends on {END}. Wrote {OUT}')
 
 
 if __name__ == '__main__':

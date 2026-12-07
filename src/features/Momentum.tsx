@@ -7,7 +7,7 @@ import type { Effort, SessionMark } from '../data/events'
 import { logEffort, setSession, useStudy } from '../data/store'
 import { readRaw, writeRaw } from '../lib/storage'
 import { dayKey, duration, longDay, mondayOf, parseDay } from '../lib/dates'
-import { FIRST_DAY, LAST_DAY, hasWork, isBuild, isExam, isLesson, isOptional, sessionOn, startsWithCards, type Session } from '../lib/schedule'
+import { EXAM_DAY, FIRST_DAY, LAST_DAY, hasWork, isBuild, isExam, isLesson, isOptional, sessionOn, startsWithCards, type Session } from '../lib/schedule'
 import { useNow } from '../lib/useNow'
 import { howTo, type HowTo } from '../lib/howTo'
 
@@ -199,7 +199,7 @@ export function Momentum() {
             ))}
           </ul>
           <button type="button" className="link small" aria-expanded={all} onClick={() => setAll((a) => !a)}>
-            {all ? 'Hide other weeks' : 'Show every week to the exam'}
+            {all ? 'Hide other weeks' : 'Show every week of the plan'}
           </button>
         </section>
       </div>
@@ -343,14 +343,40 @@ function Months({
           ['missed', 'Missed'],
           ['planned', 'Study planned'],
           ['long', 'Long session: 2 hours or more'],
-          ['exam', 'Exam day'],
+          ...(EXAM_DAY ? [['exam', 'Exam day']] : []),
         ].map(([k, text]) => (
           <span key={k} className="legend">
             <span className={`key key--${k}`} aria-hidden="true" /> {text}
           </span>
         ))}
       </p>
+      <DecisionPoint />
     </div>
+  )
+}
+
+/* The plan ends on a choice, not an exam (Jason, 7 December 2026: "have a
+ * section called 'decision point' with my 3 options", "below the calendar"). */
+function DecisionPoint() {
+  const day = parseDay(LAST_DAY).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  return (
+    <section className="decision" aria-labelledby="decision-title">
+      <h3 className="month__name" id="decision-title">
+        Decision point
+      </h3>
+      <p className="decision__when">{day}. Look at your five practice exam scores, then pick one.</p>
+      <ol className="decision__list">
+        <li>
+          <strong>Take the exam.</strong> Book the first date you can get.
+        </li>
+        <li>
+          <strong>Two more months on weak areas.</strong> Study your lowest sections, then decide again.
+        </li>
+        <li>
+          <strong>Six more months of deep practice.</strong> Build much more by hand, then decide again.
+        </li>
+      </ol>
+    </section>
   )
 }
 

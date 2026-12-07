@@ -56,8 +56,9 @@ export const GUIDE = {
 
 export const EXAM = {
   /** The planned exam day: 20 March, then 22 May, 29 May, 26 June, 27 March
-   * 24 April, 9 May, 5 May, 15 May and now 3 April (7 December 2026): a two-week
-   * rush from 7 December, then 72 one-hour days from 4 January (decision 022). */
+   * 24 April, 9 May, 5 May, 15 May and 3 April. Since 7 December 2026 the exam is
+   * not booked and the calendar ends on 31 March, the day to decide (decision
+   * 022). This date is a placeholder that no page shows. */
   day: '2027-04-03',
   items: 60,
   format: 'Multiple-choice and multiple-response items. Each item says how many answers to choose.',

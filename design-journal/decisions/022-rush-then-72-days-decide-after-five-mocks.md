@@ -50,6 +50,16 @@ Jason: "Add 2 hours of study per day during Xmas please as I will have more time
 - Labels now count 83 days: "Day 12 of 83 · Step by step · Prompts and output". 4 January is day 12.
 - No rest day falls in the Christmas block. January, February and March keep three each.
 
+## Two more changes the same day: the calendar ends on 31 March, with a decision point
+
+Jason: "set it up so the whole calendar ends on march 31 please", then "have a section called 'decision point' with my 3 options - take exam, another 2 months for weak areas, 6 months for further deep practice" and "put that below the calnedar itself".
+
+- The plan's last day is now 31 March, the day to decide. The last study day, the rest day and the exam day in April are gone. Labels count 82 days.
+- The calendar has no exam day. The site no longer needs one: the "Exam day" entry in the calendar key shows only when the plan has one, and the link reads "Show every week of the plan".
+- A "Decision point" section sits under the full calendar and its key, with the three options as a numbered list. The day's card and its step-by-step help name the same three options.
+- Earlier text in this decision that mentions 1 to 3 April and an exam on Saturday 3 April no longer applies.
+- If Jason books the exam, an exam day has to be added to `scripts/build-plan.py` by hand.
+
 ## Why
 
 - Jason set the shape himself, in two messages.

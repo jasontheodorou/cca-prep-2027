@@ -12,7 +12,7 @@ related: [decision-022-rush-then-72-days-decide-after-five-mocks, decision-021-o
 
 ## What this is
 
-A calm, minimal study site, built from sanctum, for Jason's Claude Certified Architect (Foundations) exam. The exam is pencilled in for Saturday 3 April 2027 and is not booked (decision 022).
+A calm, minimal study site, built from sanctum, for Jason's Claude Certified Architect (Foundations) exam. The exam is not booked and has no date. The plan ends on 31 March 2027 with a decision point (decision 022).
 
 ## Where things stand
 
@@ -21,9 +21,9 @@ A calm, minimal study site, built from sanctum, for Jason's Claude Certified Arc
 - Jason asked for a new plan on 7 December 2026 (decision 022). It replaces the 100-day plan.
 - 7 to 20 December is a two-week rush: all 30 lessons read fast, one hour a day, no rest day, nothing built.
 - 21 December to 3 January is 11 two-hour days on the Agents and Claude Code lessons. Only 24, 25 and 26 December are off. The February week (8 to 14 February) is off.
-- 4 January to 1 April is 72 study days of one hour, with three rest days a month: the rest of the lessons (26 days), the exam guide's exercises at one step a day (20), a second pass over every section (12) and a week pulling it together (7). Day labels count 83 days from 21 December.
-- 26 to 30 March is one whole practice exam a day, two hours each. 31 March is the day to decide: sit the exam on 3 April, or study two more months. The two further months are not planned yet.
-- Most days hold two half-hour jobs. The Momentum calendar shows December to April.
+- 4 January to 1 April is 72 study days of one hour, with three rest days a month: the rest of the lessons (26 days), the exam guide's exercises at one step a day (20), a second pass over every section (12) and a week pulling it together (7). Day labels count 82 days from 21 December.
+- 26 to 30 March is one whole practice exam a day, two hours each. 31 March is the decision point and the calendar's last day. The three options are: take the exam, two more months on weak areas, or six more months of deep practice. They show under the calendar on Momentum. None of the three is planned yet.
+- Most days hold two half-hour jobs. The Momentum calendar shows December to March.
 - `scripts/build-plan.py` writes the schedule; run `scripts/build-how-to.py` after it. Days with no study guide link have a "Show me how, step by step" button (decision 019).
 - The logbook and weekly notes are kept off GitHub on purpose.
 

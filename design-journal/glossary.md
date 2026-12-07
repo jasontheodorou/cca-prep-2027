@@ -115,4 +115,4 @@ The one-hour study days from 4 January to 1 April 2027 that follow the rush (dec
 
 ## Decide day
 
-31 March 2027. Jason looks at five practice exam scores and chooses to sit the exam on 3 April or study two more months (decision 022).
+31 March 2027, the last day of the calendar. Also called the decision point, which is the name of the section under the Momentum calendar. Jason looks at five practice exam scores and picks one of three options: take the exam, two more months on weak areas, or six more months of deep practice (decision 022).

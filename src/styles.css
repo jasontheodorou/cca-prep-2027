@@ -1393,6 +1393,29 @@ html:not([data-manager]) .clawd--perch {
   margin: 0;
 }
 
+/* The decision point sits under the calendar and its key, across both columns. */
+.decision {
+  grid-column: 1 / -1;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.decision__when {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+.decision__list {
+  margin: 0;
+  padding-left: 1.5em;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.decision__list li + li {
+  margin-top: 4px;
+}
+
 .month__name {
   margin: 0 0 12px;
   font-size: 1.0625rem;
