@@ -8,7 +8,7 @@ summary: Every journal entry with a one-line summary. Rebuilt automatically, so 
 
 ## Start here
 
-- `overview.md`: One-screen state of the cca-prep site and Jason's exam study: the 100-day plan now in force, what is open and what to watch out for.
+- `overview.md`: One-screen state of the cca-prep site and Jason's exam study: the rush-then-72-days plan now in force, what is open and what to watch out for.
 - `preferences.md`: What Jason likes, rejects and asks for, in Jason's own words, for the schedule, wording, step-by-step help, rewards, layout, the notes editor, hosting and passwords, sharing the app and how course concepts are explained.
 - `glossary.md`: Plain definitions of words with a special meaning in this project, such as COMPASS, Caught up, infra, EXAM TRAP, Shortbread, the build brief, the gaps list, cca-prep-engine, Show me how, the how-to file, the 100 days, phases, sprints and rest days.
 - `training-manual.md`: Lessons from this project that apply elsewhere, on CSS animation names, 3D flicker, deploy identity, changing Vercel settings, sharing a personal app safely, uv, pip and the Keychain on a locked-down Mac, rich-text editor pitfalls, API key protection, prompt caching, multi-agent design and generated schedules.
@@ -35,7 +35,8 @@ summary: Every journal entry with a one-line summary. Rebuilt automatically, so 
 - `decisions/018-live-site-with-gate-and-storage.md` (2026-11-10, accepted): The Vercel site becomes the main copy, behind a password gate checked on the server, with the study log and notes kept in a private Vercel Blob store.
 - `decisions/019-step-by-step-help.md` (2026-11-11, accepted): Days with no study guide link get a "Show me how, step by step" button that opens numbered steps, text to copy and a finish check, so the day's card can stay short.
 - `decisions/020-one-hour-a-day-exam-in-march.md` (2026-11-26, superseded): The plan is rebuilt for one hour a day from 1 December 2026, with the exam on Saturday 27 March 2027; most days hold two half-hour jobs and the Momentum calendar runs December to March only.
-- `decisions/021-one-hundred-days-four-phases.md` (2026-11-26, accepted): The plan is 100 one-hour study days from 1 December 2026 to 13 April 2027 in four phases (see the whole course, what decides the mark, hard practice, ten sprints), with three rest days a month, then six practice exams and the exam on Saturday 15 May 2027.
+- `decisions/021-one-hundred-days-four-phases.md` (2026-11-26, superseded): The plan is 100 one-hour study days from 1 December 2026 to 13 April 2027 in four phases (see the whole course, what decides the mark, hard practice, ten sprints), with three rest days a month, then six practice exams and the exam on Saturday 15 May 2027.
+- `decisions/022-rush-then-72-days-decide-after-five-mocks.md` (2026-12-07, accepted): The plan is a two-week rush through the whole course (7 to 20 December 2026), 11 two-hour days over Christmas with 24 to 26 December off, then 72 one-hour study days from 4 January to 1 April 2027, ending in five whole practice exams in five days and a day to decide whether to sit the exam on Saturday 3 April or study two more months.
 
 ## Experiments
 
@@ -52,6 +53,7 @@ summary: Every journal entry with a one-line summary. Rebuilt automatically, so 
 
 ## Logbook, newest first
 
+- `logbook/2026-12-07.md` (2026-12-07, active): The plan was rebuilt as a two-week rush from 7 December, then 72 one-hour days from 4 January, ending in five practice exams in five days and a decision on 31 March to sit the exam on 3 April or study two more months.
 - `logbook/2026-11-26.md` (2026-11-26, active): The plan was rebuilt twice in one session, first for one hour a day with the exam on 27 March, then as 100 study days in four phases; four more changes that day added three rest days a month, six practice exams and an exam date of 15 May 2027.
 - `logbook/2026-11-11.md` (2026-11-11, active): The site password was changed to one Jason chose, Jason moved to using only the live site, and days with no study guide link gained a "Show me how, step by step" button.
 - `logbook/2026-11-10.md` (2026-11-10, active): Jason asked for a guess at his chances, settled on 30 minutes a day, and set 30 June 2027 as the deadline to pass; the exam moved to 26 June and the four official exercises joined the plan.
@@ -94,4 +96,7 @@ summary: Every journal entry with a one-line summary. Rebuilt automatically, so 
 - `artefacts/2026-11-26-how-to-30-minutes.json`
 - `artefacts/2026-11-26-schedule-26-june-exam.json`
 - `artefacts/2026-11-26-schedule-27-march-exam.json`
+- `artefacts/2026-12-07-build-plan-100-days-15-may.py.txt`
+- `artefacts/2026-12-07-build-plan-christmas-off.py.txt`
+- `artefacts/2026-12-07-schedule-15-may-exam.json`
 - `artefacts/README.md`
